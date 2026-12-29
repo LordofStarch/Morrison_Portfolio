@@ -66,10 +66,10 @@ $\boxed{\dot{Q}_{in} = 52.5\ \text{MW}}$
 
 Boiler Outlet Temperature (Turbine Inlet Tempurature): $T_o = 290\ \text{C}$
 
-From the IAEA document, the standard condenser inlet conditions are listed as the water entering will a quality of: $\{x} = 0.85$
-which means that the water leaving the turbine has this quality. The pressure after leaving the turbine is also much lower compared to the turbine inlet and from the sources was given to be $\{P_3} = 5\ \text{kPa}$
+From the IAEA document, the standard condenser inlet conditions are listed as the water entering will a quality of: $x = 0.85$
+which means that the water leaving the turbine has this quality. The pressure after leaving the turbine is also much lower compared to the turbine inlet and from the sources was given to be $P_3 = 5\ \text{kPa}$
 
-Looking at the saturated vapor table at 5kPa and using the equation $\{h_3} = \{h_f}(1-x) + \{h_g}x$ where $h_f = 151.53\ \text{KJ/kg}$ and $h_g = 2567.4\ \text{KJ/kg}$, we can find the the value for $h_3$
+Looking at the saturated vapor table at 5kPa and using the equation $h_3 = h_f(1-x) + h_gx$ where $h_f = 151.53\ \text{KJ/kg}$ and $h_g = 2567.4\ \text{KJ/kg}$, we can find the the value for $h_3$
 
 $\begin{aligned}
 h_3 &= {h_f} (1-x) + x {h}_{g} \\
@@ -111,7 +111,7 @@ $\boxed{\eta_{th} = 0.318 \approx 31.8\%}$
 
 Now, to find the isentropic efficiency of the turbine, we can use the equation: 
 
-$\eta_{isentropic} = \frac{W_{real}}\{W_{s}}$
+$\eta_{isentropic} = \frac{W_{real}}{W_s}$
 
 The isentropic effiency measures how much of the work done by the turbine is lost to irreversible processes. To find the isentropic Work, we can set $s_2 = s_3$ which implies that only reversible processes occur in the turbine. Knowning $s_2 = s_3$, we can again look at the saturated water table and compute a new water quality $x$ to then find the associated enthalpy. From the conditions of state 2, $s_2 = s_3 = 5.8529\ \text{KJ/KgK}$
 

@@ -10,7 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-</head>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script></head>
 <body>
 <header class="site-header">
   <a class="wordmark" href="index.html#top" aria-label="Neil Morrison home"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a>
@@ -23,30 +33,30 @@
 <h1 id="mae-3270---torque-wrench-design-and-analysis">MAE 3270 - Torque Wrench Design and Analysis</h1>
 <h2 id="51-the-baseline-design">5.1 The Baseline Design</h2>
 <p><img src="assets/images/torque-wrench-baseline-schematic.png" alt="Baseline torque wrench design schematic"></p>
-<p>The baseline torque wrench handle is modeled as a uniform rectangular cantilever beam of length <span class="math-inline">L</span>, thickness <span class="math-inline">b</span>, and width <span class="math-inline">h</span>, subjected to a rated torque of <span class="math-inline">M = 600\ \mathrm{in\mbox{-}lbf}</span> (equivalent to a lateral force <span class="math-inline">P = M/L = 37.5\ \mathrm{lbf}</span> applied at the load point).</p>
+<p>The baseline torque wrench handle is modeled as a uniform rectangular cantilever beam of length \(L\), thickness \(b\), and width \(h\), subjected to a rated torque of \(M = 600\ \mathrm{in\mbox{-}lbf}\) (equivalent to a lateral force \(P = M/L = 37.5\ \mathrm{lbf}\) applied at the load point).</p>
 <p>The baseline wrench is made from M42 tool steel. Its dimensions and elastic modulus are:</p>
-<pre class="math-block">
+<div class="math-block">\[
 \begin{aligned}
 L &amp;= 16.0\ \mathrm{in}, &amp;
 h &amp;= 0.45\ \mathrm{in}, &amp;
 b &amp;= 0.50\ \mathrm{in}, &amp;
 E &amp;= 32 \times 10^6\ \mathrm{psi}.
 \end{aligned}
-</pre>
+\]</div>
 <h3 id="511-results">5.1.1 Results</h3>
 <ol>
 <li><strong>Hand calculations:</strong></li>
 <p>To calculate the base design&#39;s maximum normal stress, we must find the normal stress at the clamped end of the torque wrench. We can use beam theory, the material, and the dimensions of the torque wrench to calculate this.</p>
 <p>The rectangular cross-section&#39;s second moment of area is</p>
-<pre class="math-block">
+<div class="math-block">\[
 \begin{aligned}
 I &amp;= \frac{b h^3}{12} \\
   &amp;= \frac{(0.50\ \mathrm{in})(0.45\ \mathrm{in})^3}{12} \\
   &amp;= 3.797 \times 10^{-3}\ \mathrm{in^4}.
 \end{aligned}
-</pre>
-<p><strong>Maximum Normal Stress (<span class="math-inline">\sigma_{\max}</span>):</strong> The maximum normal bending stress occurs at the outer fibers (<span class="math-inline">y = \pm h/2</span>) at the fixed root of the handle (<span class="math-inline">x = 0</span>):</p>
-<pre class="math-block">
+\]</div>
+<p><strong>Maximum Normal Stress (\(\sigma_{\max}\)):</strong> The maximum normal bending stress occurs at the outer fibers (\(y = \pm h/2\)) at the fixed root of the handle (\(x = 0\)):</p>
+<div class="math-block">\[
 \begin{aligned}
 \sigma_{\max}
 &amp;= \frac{M(h/2)}{I}
@@ -56,9 +66,9 @@ I &amp;= \frac{b h^3}{12} \\
 &amp;= 35{,}556\ \mathrm{psi}
  \approx \mathbf{35.56\ \mathrm{ksi}}.
 \end{aligned}
-</pre>
-<p><strong>Load-Point Deflection (<span class="math-inline">\delta</span>):</strong> Modeling the handle as a cantilever beam with a tip load <span class="math-inline">P = M/L</span>,</p>
-<pre class="math-block">
+\]</div>
+<p><strong>Load-Point Deflection (\(\delta\)):</strong> Modeling the handle as a cantilever beam with a tip load \(P = M/L\),</p>
+<div class="math-block">\[
 \begin{aligned}
 \delta
 &amp;= \frac{P L^3}{3EI}
@@ -67,7 +77,7 @@ I &amp;= \frac{b h^3}{12} \\
         {3(32 \times 10^6\ \mathrm{psi})(3.797 \times 10^{-3}\ \mathrm{in^4})} \\
 &amp;= \mathbf{0.421\ \mathrm{in}}.
 \end{aligned}
-</pre>
+\]</div>
 <li><strong>Finite element analysis (FEA):</strong></li>
 <div style="display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; width: 100%; max-width: 800px; margin: 20px auto;">
   <figure style="margin: 0; padding: 8px; border: 2px solid #d0d0d0; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
@@ -77,78 +87,78 @@ I &amp;= \frac{b h^3}{12} \\
     <img src="assets/images/Base_Design_Total_Deflection.png" alt="Total deflection in the baseline torque wrench design" style="width: 100%; height: auto; display: block; border-radius: 4px;">
   </figure>
 </div>
-<p>From the FEA performed in ANSYS, the maximum normal stress on the handle near the <span class="math-inline">\frac{3}{8}\,\mathrm{in}</span> drive is <span class="math-inline">33{,}551\ \mathrm{psi}</span>, and the maximum deflection at the end of the torque wrench is <span class="math-inline">0.4667\ \mathrm{in}</span>.</p>
+<p>From the FEA performed in ANSYS, the maximum normal stress on the handle near the \(\frac{3}{8}\,\mathrm{in}\) drive is \(33{,}551\ \mathrm{psi}\), and the maximum deflection at the end of the torque wrench is \(0.4667\ \mathrm{in}\).</p>
 <h3 id="512-questions">5.1.2 Questions</h3>
 <li>How do the maximum normal stresses from the FEA and hand calculations compare? If they differ significantly, why?</li>
-<p>The hand calculation gives a maximum normal stress of <span class="math-inline">35{,}556\ \mathrm{psi}</span>, compared with <span class="math-inline">33{,}551\ \mathrm{psi}</span> from the ANSYS result near the drive. The values are reasonably close, with the hand calculation slightly higher. Some difference is expected because the hand calculation idealizes the handle as a uniform cantilever, while the FEA model includes the actual geometry, fillets, and applied boundary conditions.</p>
+<p>The hand calculation gives a maximum normal stress of \(35{,}556\ \mathrm{psi}\), compared with \(33{,}551\ \mathrm{psi}\) from the ANSYS result near the drive. The values are reasonably close, with the hand calculation slightly higher. Some difference is expected because the hand calculation idealizes the handle as a uniform cantilever, while the FEA model includes the actual geometry, fillets, and applied boundary conditions.</p>
 <li>How do the displacements from the FEA and hand calculations compare? If they differ, why?</li>
-<p>The hand calculation predicts a load-point deflection of <span class="math-inline">0.421\ \mathrm{in}</span>, while ANSYS reports a maximum total deflection of <span class="math-inline">0.4667\ \mathrm{in}</span>. The FEA result is about 11% higher. This difference may come from the idealized beam assumptions and the details of the model&#39;s geometry, boundary conditions, and mesh. A mesh-convergence study would help determine whether the FEA result is sufficiently resolved.</p>
+<p>The hand calculation predicts a load-point deflection of \(0.421\ \mathrm{in}\), while ANSYS reports a maximum total deflection of \(0.4667\ \mathrm{in}\). The FEA result is about 11% higher. This difference may come from the idealized beam assumptions and the details of the model&#39;s geometry, boundary conditions, and mesh. A mesh-convergence study would help determine whether the FEA result is sufficiently resolved.</p>
 <h2 id="52-my-design">5.2 My Design</h2>
 <h3 id="521-results">5.2.1 Results</h3>
 <li><strong>CAD model:</strong></li>
 <p><img src="assets/images/torque-wrench-design-cad.png" alt="Torque wrench CAD model with dimensions: length 20 inches, width 0.6 inches, and thickness 0.4 inches"></p>
 <p><img src="assets/images/torque-wrench-cad-drive-dimensions.png" alt="Close-up CAD view of the torque wrench drive with 0.375-inch, 0.4-inch, and 0.1-inch dimensions"></p>
-<p>My torque wrench design is similar to the baseline, with a few changes to meet the design criteria. I increased the wrench length to help achieve the required minimum deflection of 1 in at the load point. I also changed the cross-section dimensions to <span class="math-inline">b = 0.6\ \mathrm{in}</span> and <span class="math-inline">h = 0.4\ \mathrm{in}</span>. To reduce stress concentrations at the drive, I added a <span class="math-inline">0.1\ \mathrm{in}</span> fillet and made the material around the drive circular. These changes help the drive withstand torsional and shear forces.</p>
+<p>My torque wrench design is similar to the baseline, with a few changes to meet the design criteria. I increased the wrench length to help achieve the required minimum deflection of 1 in at the load point. I also changed the cross-section dimensions to \(b = 0.6\ \mathrm{in}\) and \(h = 0.4\ \mathrm{in}\). To reduce stress concentrations at the drive, I added a \(0.1\ \mathrm{in}\) fillet and made the material around the drive circular. These changes help the drive withstand torsional and shear forces.</p>
 <li><strong>Material:</strong> The selected material for the designed torque wrench is <strong>ADI 900 Austempered Ductile Cast Iron</strong>. Although this may seem like an unconventional choice, it was selected by comparing raw material cost with resistance to fatigue and fracture. Material indices were derived for both fatigue-versus-cost and fracture-versus-cost objectives.</li>
 <h4 id="material-selection-and-material-indices">Material Selection and Material Indices</h4>
-<p>The torque wrench is modeled as a cantilevered beam of length <span class="math-inline">L</span>, thickness <span class="math-inline">b</span>, and width <span class="math-inline">h</span>. A lateral handle force <span class="math-inline">P = M/L</span> produces a maximum bending moment of <span class="math-inline">M = 600\ \mathrm{in\mbox{-}lbf}</span> at the drive end. Using beam theory and the second moment of area for a rectangular cross-section, the load-point deflection and maximum normal bending stress are:</p>
-<pre class="math-block">
+<p>The torque wrench is modeled as a cantilevered beam of length \(L\), thickness \(b\), and width \(h\). A lateral handle force \(P = M/L\) produces a maximum bending moment of \(M = 600\ \mathrm{in\mbox{-}lbf}\) at the drive end. Using beam theory and the second moment of area for a rectangular cross-section, the load-point deflection and maximum normal bending stress are:</p>
+<div class="math-block">\[
 \begin{aligned}
 \delta &amp;= \frac{M L^2}{3 E I}
        = \frac{4 M L^2}{E b h^3}, \\
 \sigma_{\max} &amp;= \frac{M(h/2)}{I}
        = \frac{6 M}{b h^2}.
 \end{aligned}
-</pre>
-<p>The design must <strong>maximize handle deflection</strong>, with <span class="math-inline">\delta \ge 1\ \mathrm{in}</span> at <span class="math-inline">M = 600\ \mathrm{in\mbox{-}lbf}</span>, while minimizing cost and weight and satisfying three structural failure constraints:</p>
+\]</div>
+<p>The design must <strong>maximize handle deflection</strong>, with \(\delta \ge 1\ \mathrm{in}\) at \(M = 600\ \mathrm{in\mbox{-}lbf}\), while minimizing cost and weight and satisfying three structural failure constraints:</p>
 <ul>
-<li><strong>Static strength (<span class="math-inline">X_o \ge 2</span>):</strong> <span class="math-inline">\sigma_{\max} \le \sigma_f/2</span>, where <span class="math-inline">\sigma_f</span> is the yield strength <span class="math-inline">\sigma_y</span> for ductile materials or the ultimate tensile strength <span class="math-inline">\sigma_u</span> for brittle materials.</li>
-<li><strong>Fully reversed fatigue at <span class="math-inline">10^5</span> cycles:</strong> <span class="math-inline">\sigma_{\max} \le \sigma_{\mathrm{fat}}/1.5</span>.</li>
-<li><strong>Fracture from an edge crack of depth <span class="math-inline">a = 0.04\ \mathrm{in}</span> (<span class="math-inline">X_K \ge 2</span>, <span class="math-inline">F = 1.12</span>):</strong></li>
-<pre class="math-block">
+<li><strong>Static strength (\(X_o \ge 2\)):</strong> \(\sigma_{\max} \le \sigma_f/2\), where \(\sigma_f\) is the yield strength \(\sigma_y\) for ductile materials or the ultimate tensile strength \(\sigma_u\) for brittle materials.</li>
+<li><strong>Fully reversed fatigue at \(10^5\) cycles:</strong> \(\sigma_{\max} \le \sigma_{\mathrm{fat}}/1.5\).</li>
+<li><strong>Fracture from an edge crack of depth \(a = 0.04\ \mathrm{in}\) (\(X_K \ge 2\), \(F = 1.12\)):</strong></li>
+<div class="math-block">\[
   \begin{aligned}
   \sigma_{\max}
   &amp;\le \frac{K_{IC}}{X_K F \sqrt{\pi a}} \\
   &amp;\approx \frac{K_{IC}}{0.794\ \mathrm{in}^{1/2}}.
   \end{aligned}
-</pre>
+\]</div>
 <p>All three failure modes limit the same peak bending stress, so the allowable stress is the most restrictive of the three limits:</p>
-<pre class="math-block">
+<div class="math-block">\[
 \sigma_{\mathrm{allow}}
 = \min\left(
     \frac{\sigma_f}{2},\,
     \frac{\sigma_{\mathrm{fat}}}{1.5},\,
     \frac{K_{IC}}{2 F \sqrt{\pi a}}
 \right).
-</pre>
+\]</div>
 <h5 id="2-derivation-of-material-indices">2. Derivation of Material Indices</h5>
-<p>For a selected handle length <span class="math-inline">L</span>, the cross-section dimensions <span class="math-inline">b</span> and <span class="math-inline">h</span> can be determined from the material properties and target deflection. Treating <span class="math-inline">(b,h)</span> as design variables and setting <span class="math-inline">\sigma_{\max} = \sigma_{\mathrm{allow}}</span> at the target deflection <span class="math-inline">\delta</span> gives the required dimensions.</p>
-<p>Taking the ratio <span class="math-inline">\delta/\sigma_{\max}</span> gives the width <span class="math-inline">h</span>:</p>
-<pre class="math-block">
+<p>For a selected handle length \(L\), the cross-section dimensions \(b\) and \(h\) can be determined from the material properties and target deflection. Treating \((b,h)\) as design variables and setting \(\sigma_{\max} = \sigma_{\mathrm{allow}}\) at the target deflection \(\delta\) gives the required dimensions.</p>
+<p>Taking the ratio \(\delta/\sigma_{\max}\) gives the width \(h\):</p>
+<div class="math-block">\[
 \begin{aligned}
 \frac{\delta}{\sigma_{\max}}
 &amp;= \frac{2 L^2}{3 E h}, \\
 h &amp;= \frac{2 L^2}{3\delta}
      \left(\frac{\sigma_{\mathrm{allow}}}{E}\right).
 \end{aligned}
-</pre>
-<p>Substituting <span class="math-inline">h</span> into <span class="math-inline">\sigma_{\max} = 6M/(b h^2)</span> gives the required thickness <span class="math-inline">b</span>:</p>
-<pre class="math-block">
+\]</div>
+<p>Substituting \(h\) into \(\sigma_{\max} = 6M/(b h^2)\) gives the required thickness \(b\):</p>
+<div class="math-block">\[
 \begin{aligned}
 b &amp;= \frac{6 M}{\sigma_{\mathrm{allow}} h^2} \\
   &amp;= \frac{27 M \delta^2}{2 L^4}
      \left(\frac{E^2}{\sigma_{\mathrm{allow}}^3}\right).
 \end{aligned}
-</pre>
+\]</div>
 <p>To include cost in the material index, we also need to relate the handle dimensions to the material cost per pound.</p>
-<p>The handle volume is <span class="math-inline">V = Lbh</span>, its mass is <span class="math-inline">m = \rho V</span>, and its raw material cost is <span class="math-inline">C = C_m m</span>, where <span class="math-inline">C_m</span> is the material price per pound. Substituting the design relations separates the functional requirements from the material properties:</p>
-<pre class="math-block">
+<p>The handle volume is \(V = Lbh\), its mass is \(m = \rho V\), and its raw material cost is \(C = C_m m\), where \(C_m\) is the material price per pound. Substituting the design relations separates the functional requirements from the material properties:</p>
+<div class="math-block">\[
 \begin{aligned}
 C &amp;= \left(\frac{9 M \delta}{L}\right)
      \left(\frac{C_m \rho E}{\sigma_{\mathrm{allow}}^2}\right).
 \end{aligned}
-</pre>
-<p>Rearranging for <span class="math-inline">\delta</span> shows that maximizing deflection sensitivity for a given volume, weight, or budget yields the same indices as minimizing volume, weight, or cost for <span class="math-inline">\delta = 1\ \mathrm{in}</span>. Optimal materials therefore <strong>maximize</strong> the following indices:</p>
+\]</div>
+<p>Rearranging for \(\delta\) shows that maximizing deflection sensitivity for a given volume, weight, or budget yields the same indices as minimizing volume, weight, or cost for \(\delta = 1\ \mathrm{in}\). Optimal materials therefore <strong>maximize</strong> the following indices:</p>
 <div style="margin: 24px 0 40px; overflow-x: auto; border: 1px solid rgba(127, 127, 127, 0.4); border-radius: 8px;">
   <table style="width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed;">
     <colgroup>
@@ -176,7 +186,7 @@ C &amp;= \left(\frac{9 M \delta}{L}\right)
 <p>Granta EduPack was used in a two-stage screening and ranking workflow:</p>
 <ol>
 <li><strong>Limit stage (qualitative screening):</strong> Candidates were limited to recyclable materials with acceptable or excellent freshwater corrosion resistance and average or better machinability.</li>
-<li><strong>Chart stage:</strong> The deflection indices (<span class="math-inline">\sigma_{\mathrm{fat}}^2/E</span> and <span class="math-inline">K_{IC}^2/E</span>) were plotted on the <span class="math-inline">y</span>-axis against cost per unit volume (<span class="math-inline">\rho C_m</span>) on the <span class="math-inline">x</span>-axis, using logarithmic scales.</li>
+<li><strong>Chart stage:</strong> The deflection indices (\(\sigma_{\mathrm{fat}}^2/E\) and \(K_{IC}^2/E\)) were plotted on the \(y\)-axis against cost per unit volume (\(\rho C_m\)) on the \(x\)-axis, using logarithmic scales.</li>
 <p><img src="assets/images/granta-fatigue-cost-adi900.png" alt="Granta EduPack fracture-toughness versus density-price chart highlighting ADI 900"></p>
 <p><img src="assets/images/granta-fatigue-cost-comparison.png" alt="Granta EduPack fatigue-strength versus density-price chart comparing highlighted material candidates"></p>
 <p>Sliding this slope-1 selection line toward the upper-left identified ADI 900 austempered ductile iron as a good material choice. It combines a lower elastic modulus than steel with high fracture toughness and fatigue strength, along with low raw material cost.</p>
@@ -186,12 +196,12 @@ C &amp;= \left(\frac{9 M \delta}{L}\right)
 <p><img src="assets/images/material-design-space.png" alt="Feasible handle design space graph for the ADI 900 torque wrench design"></p>
 <li><strong>FEA setup:</strong></li>
 <p><img src="assets/images/fea-boundary-conditions.png" alt="ANSYS boundary conditions showing a displacement constraint at the wrench drive and a 30 lbf force at the handle tip"></p>
-<p>The ANSYS model used fixed-free boundary conditions. Zero displacement was prescribed at the <span class="math-inline">3/8\ \mathrm{in}</span> drive, and a <span class="math-inline">30\ \mathrm{lbf}</span> point load in the <span class="math-inline">x</span>-direction was applied to the end face of the handle.</p>
+<p>The ANSYS model used fixed-free boundary conditions. Zero displacement was prescribed at the \(3/8\ \mathrm{in}\) drive, and a \(30\ \mathrm{lbf}\) point load in the \(x\)-direction was applied to the end face of the handle.</p>
 <li><strong>Stress contour:</strong></li>
 <p><img src="assets/images/adi900-stress-contour.png" alt="ANSYS normal stress contour for the ADI 900 torque wrench design"></p>
 <p><img src="assets/images/adi900-total-deformation.png" alt="ANSYS total deformation contour for the ADI 900 torque wrench design"></p>
 <li><strong>FEA summary:</strong> Report the maximum normal stress (anywhere) and load-point deflection.</li>
-<p>Excluding the stress concentration at the drive, the maximum normal stress occurred very close to the clamped end of the wrench, as expected. ANSYS reports <span class="math-inline">36{,}246\ \mathrm{psi}</span>, which is close to the Python script&#39;s beam-theory result of <span class="math-inline">37{,}500\ \mathrm{psi}</span>. The ANSYS deflection is also close to the script&#39;s prediction: <span class="math-inline">1.072\ \mathrm{in}</span> compared with <span class="math-inline">1.059\ \mathrm{in}</span>.</p>
+<p>Excluding the stress concentration at the drive, the maximum normal stress occurred very close to the clamped end of the wrench, as expected. ANSYS reports \(36{,}246\ \mathrm{psi}\), which is close to the Python script&#39;s beam-theory result of \(37{,}500\ \mathrm{psi}\). The ANSYS deflection is also close to the script&#39;s prediction: \(1.072\ \mathrm{in}\) compared with \(1.059\ \mathrm{in}\).</p>
 <li><strong>Practical considerations:</strong> Give the design&#39;s weight in pounds and cost in USD; summarize its recyclability, machinability, and corrosion resistance.</li>
 <p>This design was optimized for low material cost while meeting the wrench&#39;s mechanical criteria. The estimated raw material cost is <strong>USD 0.25</strong>; however, this estimate does not include machining time or processing costs. The wrench weighs <strong>1.23 lb</strong>, which is typical for a wrench of this size. According to the Granta Material Selector, ADI 900 cast iron has acceptable corrosion resistance in freshwater and limited suitability for saltwater. ADI 900 structures are primarily produced via casting, but ADI 900 can also be machined; its listed machining speed is 39 SFM. It is also recyclable because it can be melted down and reused.</p>
 <h3 id="522-reflection">5.2.2 Reflection</h3>

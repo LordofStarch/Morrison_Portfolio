@@ -10,7 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-</head>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script></head>
 <body>
 <header class="site-header">
   <a class="wordmark" href="index.html#top" aria-label="Neil Morrison home"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a>
@@ -62,10 +72,10 @@
 <p>Our functional prototype for the &quot;Save the Grapes&quot; project is designed to attract lantern flies away from real grape vines using a simulated sap system, and then ethically dispose of them using a vinegar spray.</p>
 <h3 id="design-assembly">Design &amp; Assembly</h3>
 <p>[cite_start]The prototype consists of a wooden base housing the electronics and fluid reservoirs, with a central PVC pipe and a 3D-printed shower head[cite: 37, 38, 40].</p>
-<li><strong>Base Enclosure:</strong> Constructed from <span class="math-inline">10&quot; \times 4&quot;</span> and <span class="math-inline">8&quot; \times 4&quot;</span> balsa wood planks. These are joined perpendicularly using 3D-printed corner attachments and M3 screws. A 3D-printed door is attached with surface-mount hinges to allow access to the internal components.</li>
+<li><strong>Base Enclosure:</strong> Constructed from \(10&quot; \times 4&quot;\) and \(8&quot; \times 4&quot;\) balsa wood planks. These are joined perpendicularly using 3D-printed corner attachments and M3 screws. A 3D-printed door is attached with surface-mount hinges to allow access to the internal components.</li>
 <li><strong>Fluid Routing (PVC &amp; Tubing):</strong> A 36-inch PVC pipe acts as the main structural stem. We routed two separate 5mm tubing lines:</li>
 <li><strong>Inner Tubing (Vinegar):</strong> A 43-inch line runs directly up the center of the PVC pipe and connects to the center of the 3D-printed shower head.</li>
-<li><strong>Wrapped Tubing (Sap):</strong> A 96-inch line exits the PVC pipe near the bottom, wraps around the exterior to simulate a vine, and re-enters near the top. Small incisions (every <span class="math-inline">1/16&quot;</span>) were made in this exposed tubing using an Xacto knife to allow the &quot;sap&quot; to slowly leak out.</li>
+<li><strong>Wrapped Tubing (Sap):</strong> A 96-inch line exits the PVC pipe near the bottom, wraps around the exterior to simulate a vine, and re-enters near the top. Small incisions (every \(1/16&quot;\)) were made in this exposed tubing using an Xacto knife to allow the &quot;sap&quot; to slowly leak out.</li>
 <h3 id="bill-of-materials-key-components">Bill of Materials (Key Components)</h3>
 <p>The total cost for this prototype iteration was <strong>$63.42</strong>. The core components driving the system include:</p>
 <li>Kamoer NKP low-flow peristaltic pump</li>
@@ -76,10 +86,10 @@
 <h3 id="testing-and-evaluation">Testing and Evaluation</h3>
 <p>We conducted two primary tests using water to simulate our fluids, testing the pump&#39;s ability to move fluid from the base to the top of the product:</p>
 <p><strong>1. Sap Incision Flow Test</strong> We measured the flow rate of the liquid seeping from the wrapped tubing to verify it would act like sap. The test yielded an average flow rate of 0.5 mL/min. However, our volume scaling indicates a current drainage rate of ~180 mL/hr.</p>
-<li><strong>Next Steps:</strong> To meet our success criterion of <span class="math-inline">&lt; 20</span> mL/hr (allowing a 500 mL reservoir to last roughly a day), we need to slow the drive voltage from the power source or add a physical clamp to limit the flow.</li>
+<li><strong>Next Steps:</strong> To meet our success criterion of \(&lt; 20\) mL/hr (allowing a 500 mL reservoir to last roughly a day), we need to slow the drive voltage from the power source or add a physical clamp to limit the flow.</li>
 <p><strong>2. Vinegar Shower Head Flow Test</strong> This test yielded a much higher flow rate of 90 mL/min. This was expected given the larger cross-sectional area of the shower head channels compared to the tiny tubing incisions.</p>
 <li><strong>Next Steps:</strong> We need to physically test and verify that the spray radius exceeds 0.25m. This ensures the spray hits the lantern flies on the trap but doesn&#39;t affect actual grapes nearby. If the radius is too wide, we will redesign the shower head to cave inward like an umbrella so the spray faces the PVC pipe.</li>
-<p><strong>Demonstration Day Goal:</strong> Our primary focus for the final presentation is successfully demonstrating the <span class="math-inline">&gt;0.25m</span> vinegar spray radius. This provides a clear visual that the mechanical system works and covers the necessary area to eliminate the lantern flies.</p>
+<p><strong>Demonstration Day Goal:</strong> Our primary focus for the final presentation is successfully demonstrating the \(&gt;0.25m\) vinegar spray radius. This provides a clear visual that the mechanical system works and covers the necessary area to eliminate the lantern flies.</p>
 <div style="text-align: center; margin-top: 15px;">
   <a href="assets/pdfs/Save_The_Grapes%20Functioning%20Prototype%20Write%20Up-1.pdf" target="_blank">View Functional Prototype PDF</a>
 </div>
