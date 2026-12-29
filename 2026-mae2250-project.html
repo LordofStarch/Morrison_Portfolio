@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="MAE2250 Save the Grapes - Open Design Project — academic project by Neil Morrison.">
+  <title>MAE2250 Save the Grapes - Open Design Project — Neil Morrison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="index.html#top" aria-label="Neil Morrison home"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>＋</span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="index.html">About</a><a href="academic.html" aria-current="page">Academic work</a><a href="engineering.html">Engineering work</a><a class="nav-contact" href="index.html#contact">Let’s talk <span>↗</span></a></nav>
+</header>
+<main id="top" class="project-detail wrap section-pad">
+  <a class="project-back" href="academic.html">← Back to Academic Work</a>
+  <article class="project-article">
+<h1 id="mae2250-save-the-grapes---open-design-project">MAE2250 Save the Grapes - Open Design Project</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#milestone-1-client-pitch-o3">Milestone 1: Client Pitch (O3)</a></li>
+<li><a href="#milestone-2-functional-prototype-o5">Milestone 2: Functional Prototype (O5)</a></li>
+<li><a href="#milestone-3-client-report-06">Milestone 3: Client Report (06)</a></li>
+<hr>
+<div style="margin-top: 80px;"></div>
+<h2 id="milestone-1-client-pitch-o3">Milestone 1: Client Pitch (O3)</h2>
+<p><strong>Team:</strong> Save the Grapes <strong>Client(s):</strong> Cornell CALS Extension / E&amp;J Gallo Winery / National Grape</p>
+<p><strong>Problem statement:</strong> &#160;SLFs land on grape vines and feed on their sap, contaminating harvests and resulting in grapes that taste worse for consumers. SFLs also release mold, which covers leaves, harming vine growth. A Penn State study found an average of 22.9 lantern flies on a single grape vine. When a load of juice grapes can be rejected if 1-2 adult SLF are found in a 1000-gram grape sample, sufficiently thorough on-plant removal methods can risk damaging vines. Therefore, methods to attract SLFs away from vines is more viable.</p>
+<p><strong>Impact:</strong> Grape farmers can face significant losses if their harvests are damaged or destroyed. When SLFs land on grape vines and suck their sap, plant growth is hindered, and grapes become sour. Grapes grown in regions no longer affected by spotted lantern flies would taste sweeter, farmers and consumers would not have to fear their products being contaminated by SLFs, and the price of grape products would remain stable due to increased production volume.</p>
+<h3 id="concept-a-false-grape-vine">Concept A: False Grape Vine</h3>
+<li>Multiple vines would be set up throughout the vineyard with the discretion of the owner.</li>
+<li>These fake vines would be full of Tree of Heaven sap which SLFs prefer to the grapes as well as a 60Hz emitter which SLF are attracted to.</li>
+<li>Lantern flies would land and take the sap from the fake grape vine instead of real grape vines.</li>
+<p><strong>Improving the Current Status Quo:</strong></p>
+<li>Farms currently spray pesticides to deter SLFs, which fade after only a few days.</li>
+<li>No interference with existing growing processes. The traps do not touch the grape vines.</li>
+<p><strong>End-of-semester proof-of-concept:</strong> One single vine made from 3D prints, wood, and purchased parts, 60Hz emitter, and liquid to simulate Tree of Heaven sap.</p>
+<h3 id="key-risks">Key risks</h3>
+<li><strong>Risk 1</strong> — Faux grape vine traps may occupy usable growing space in vineyards. We will test how the product&#39;s size changes its effectiveness by altering variables such as trap size, sap potency, and vibration frequency.</li>
+<li><strong>Risk 2</strong> — The vine may attract unwanted insects or animals to the vineyards, so we will monitor the trap at the site before full implementation.</li>
+<h3 id="questions-for-the-client">Questions for the client</h3>
+<ol>
+<li>How much space does the client have available for the traps on the farm? This will determine the size of our final product and where it can be implemented.</li>
+<li>What are the dimensions of an average vineyard/ (rows, terrain, trellises, etc.)? This will help us determine the best way to integrate our trap with each farm.</li>
+<li>Are there any regulations you think we should be aware of? This provides us design constraints and keeps us aware of the environmental impact of our design.</li>
+<h2 id="references">References</h2>
+<ul>
+<li><strong>Source 1</strong> https://www.canr.msu.edu/resources/a-tale-of-two-invaders-tree-of-heaven-and-spotted-lanternfly</li>
+<li><strong>Source 2</strong> https://extension.psu.edu/spotted-lanternfly-management-in-vineyards</li>
+<h2 id="figure">Figure</h2>
+<p><img src="assets/images/figure-2-avg-of-slf-adults-per-vine.png" alt="Average SLF per vine graph"></p>
+<div style="text-align: center; margin-top: 15px;">
+  <a href="assets/pdfs/annotated-Save_the_Grapes.pdf" target="_blank">View Pitch PDF</a>
+</div>
+<div style="margin-top: 80px;"></div>
+<h2 id="milestone-2-functional-prototype-o5">Milestone 2: Functional Prototype (O5)</h2>
+<p>Our functional prototype for the &quot;Save the Grapes&quot; project is designed to attract lantern flies away from real grape vines using a simulated sap system, and then ethically dispose of them using a vinegar spray.</p>
+<h3 id="design-assembly">Design &amp; Assembly</h3>
+<p>[cite_start]The prototype consists of a wooden base housing the electronics and fluid reservoirs, with a central PVC pipe and a 3D-printed shower head[cite: 37, 38, 40].</p>
+<li><strong>Base Enclosure:</strong> Constructed from <span class="math-inline">10&quot; \times 4&quot;</span> and <span class="math-inline">8&quot; \times 4&quot;</span> balsa wood planks. These are joined perpendicularly using 3D-printed corner attachments and M3 screws. A 3D-printed door is attached with surface-mount hinges to allow access to the internal components.</li>
+<li><strong>Fluid Routing (PVC &amp; Tubing):</strong> A 36-inch PVC pipe acts as the main structural stem. We routed two separate 5mm tubing lines:</li>
+<li><strong>Inner Tubing (Vinegar):</strong> A 43-inch line runs directly up the center of the PVC pipe and connects to the center of the 3D-printed shower head.</li>
+<li><strong>Wrapped Tubing (Sap):</strong> A 96-inch line exits the PVC pipe near the bottom, wraps around the exterior to simulate a vine, and re-enters near the top. Small incisions (every <span class="math-inline">1/16&quot;</span>) were made in this exposed tubing using an Xacto knife to allow the &quot;sap&quot; to slowly leak out.</li>
+<h3 id="bill-of-materials-key-components">Bill of Materials (Key Components)</h3>
+<p>The total cost for this prototype iteration was <strong>$63.42</strong>. The core components driving the system include:</p>
+<li>Kamoer NKP low-flow peristaltic pump</li>
+<li>25 feet of Soft Masterkleer PVC Tubing</li>
+<li>Custom 3D-printed parts (Shower head, door, frame, brackets)</li>
+<li>12V Power Supply</li>
+<li>Balsa wood paneling and M3 socket head hardware</li>
+<h3 id="testing-and-evaluation">Testing and Evaluation</h3>
+<p>We conducted two primary tests using water to simulate our fluids, testing the pump&#39;s ability to move fluid from the base to the top of the product:</p>
+<p><strong>1. Sap Incision Flow Test</strong> We measured the flow rate of the liquid seeping from the wrapped tubing to verify it would act like sap. The test yielded an average flow rate of 0.5 mL/min. However, our volume scaling indicates a current drainage rate of ~180 mL/hr.</p>
+<li><strong>Next Steps:</strong> To meet our success criterion of <span class="math-inline">&lt; 20</span> mL/hr (allowing a 500 mL reservoir to last roughly a day), we need to slow the drive voltage from the power source or add a physical clamp to limit the flow.</li>
+<p><strong>2. Vinegar Shower Head Flow Test</strong> This test yielded a much higher flow rate of 90 mL/min. This was expected given the larger cross-sectional area of the shower head channels compared to the tiny tubing incisions.</p>
+<li><strong>Next Steps:</strong> We need to physically test and verify that the spray radius exceeds 0.25m. This ensures the spray hits the lantern flies on the trap but doesn&#39;t affect actual grapes nearby. If the radius is too wide, we will redesign the shower head to cave inward like an umbrella so the spray faces the PVC pipe.</li>
+<p><strong>Demonstration Day Goal:</strong> Our primary focus for the final presentation is successfully demonstrating the <span class="math-inline">&gt;0.25m</span> vinegar spray radius. This provides a clear visual that the mechanical system works and covers the necessary area to eliminate the lantern flies.</p>
+<div style="text-align: center; margin-top: 15px;">
+  <a href="assets/pdfs/Save_The_Grapes%20Functioning%20Prototype%20Write%20Up-1.pdf" target="_blank">View Functional Prototype PDF</a>
+</div>
+<div style="margin-top: 80px;"></div>
+<h2 id="milestone-3-client-report-06">Milestone 3: Client Report (06)</h2>
+<p><strong>Neil Morrison, Susanna Aufrichtig, Jamie Dalvito, Flavia Capet, and Luca Welle</strong></p>
+<p><img src="assets/images/Rough%20Assembly_1.png" alt="VineGuard CAD Render"></p>
+<h3 id="context-and-problem-statement">Context and Problem Statement</h3>
+<p>Spotted Lanternflies (SLFs), an invasive species rapidly spreading across the eastern United States, pose a growing threat to agricultural systems. SLFs land on grape vines and feed on plant sugars, contaminating harvests, reducing yields, and worsening grapes. SFLs also excrete honeydew, promoting growth of sooty mold that inhibits photosynthesis. These effects can cost the wine industry billions of dollars in lost yields.</p>
+<p>On-vine SLF removal was shown to be impractical because the insects are numerous, and aggressive removal methods could damage the vines. Post harvest removal proved to be too risky considering the high rate of contamination. So instead, we wondered if there was a way to attract SFLs away from the vines completely.</p>
+<h3 id="final-prototype-and-application">Final Prototype and Application</h3>
+<p>To lure SLFs away from grapevines, our system utilizes a sugary attractant designed to mimic the sap of the Tree of Heaven, a preferred host plant. Once lured to the device, SLFs are then exterminated using targeted vinegar spraying through side-mounted sprayers.</p>
+<ol>
+<li><strong>Sap Attraction:</strong> We pump a sugar solution that mimics the viscosity of natural sap through a central pole, creating an attractive feeding source.</li>
+<li><strong>Targeted Elimination:</strong> Once the insects gather, we spray them with vinegar using servo-actuated sprayers.</li>
+<p><strong>Key features:</strong></p>
+<li>Adjustable spray angles for coverage optimization</li>
+<li>Compact footprint for vineyard integration</li>
+<li>Arduino-controlled automation</li>
+<li>Low-toxicity vinegar-based treatment</li>
+<p>A vineyard simply places the device, turns it on, and it runs autonomously with minimal maintenance.</p>
+<h3 id="assembly">Assembly</h3>
+<p>The system is designed so the box exterior can be rapidly assembled or disassembled if need be. Each panel contains a lip to maintain box geometry. Screws are then attached throughout each panel for rigidity. The lid of the box consists of two pieces which are loosely pressed to fit to the top of the box, giving quick access to the interior electronics and fluid reservoirs for maintenance.</p>
+<p>One of the panels contains a mounting profile for the electrical board which is held on with four screws on the interior of the box. Electrical components are wired together using jumper wires and Wago connectors which can be plugged directly into the arduino and allow for easily connecting components in parallel.</p>
+<p>A 3D printed linkage allows servo motors to actuate the sprayer heads. A 3D printed bar is screwed into the servo horn which pulls the actuator forwards and backwards. Everything is then rigidly attached together using screws and mounted on the top box panel.</p>
+<h3 id="testing-details-and-results">Testing Details and Results</h3>
+<h4 id="1-sap-drainage-test">1. Sap Drainage Test</h4>
+<p>To test the longevity of our sap reservoir, we conducted a drainage test to determine how long the system could realistically last in the field without being refilled.</p>
+<ul>
+<li><strong>Procedure:</strong> Mix 200 g sucrose + 300 g water to mimic Tree of Heaven sap viscosity (~5 mPa*s). Pump solution for 10 min, recording water level every 2.5 min.</li>
+<li><strong>Results:</strong> Drainage rate: 0.5 mL/min (6mL/day) -&gt; 1000mL reservoirs must be refilled every ~167 days.</li>
+<h4 id="2-spray-angle-coverage">2. Spray Angle &amp; Coverage</h4>
+<p>To confirm that our sprayers could cover the majority of the central pole in vinegar, we tested sprayer angles to find max coverage.</p>
+<li><strong>Procedure:</strong> Cover central pole in paper, set sprayers to a specific angle, perform a spraying cycle, measure area of paper that is damp.</li>
+<li><strong>Results:</strong> The optimal working angle of the sprayers was found to be 65 degrees, achieving 86% spray coverage. This allows for most coverage of the landing area of the SLF on our system.</li>
+<h4 id="3-battery-life">3. Battery Life</h4>
+<p>To evaluate VineGuard&#39;s power constraints, we calculated energy consumption. VineGuard can operate for approximately 8.2 days on a 10,000mAh battery charge. The system&#39;s modular battery design enables users to balance cost against serviceability depending on deployment needs.</p>
+<p><strong>Power Consumption &amp; Battery Life</strong></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Component</th><th>Current Draw (Active) (mA)</th><th>Active Time (hr/day)</th><th>Current Draw (Idle) (mA)</th><th>Idle Time (hr/day)</th><th>Daily Consumption (mAh/day)</th></tr></thead><tbody>
+<tr><td><strong>Pump</strong></td><td>300</td><td>0.2</td><td>0</td><td>0</td><td>60</td></tr>
+<tr><td><strong>Servo</strong></td><td>800</td><td>0.006</td><td>8</td><td>23.994</td><td>200.9</td></tr>
+<tr><td><strong>Arduino</strong></td><td>40</td><td>24</td><td>-</td><td>-</td><td>960</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td><strong>1220.9</strong></td></tr>
+</tbody>
+</table></div>
+<p><strong>Battery Performance</strong></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>
+<tr><td>Battery Capacity</td><td>10,000 mAh</td></tr>
+<tr><td>Daily Usage</td><td>1220.9 mAh</td></tr>
+<tr><td>Battery Life</td><td>8.2 days</td></tr>
+</tbody>
+</table></div>
+<h3 id="conclusion-and-recommendation">Conclusion and Recommendation</h3>
+<p>Based on our test results, Vineguard demonstrates a strong potential as a feasible and effective solution for protection against SFLs. Our testing showed that the system can deliver the attractant at controlled flow rates, achieve ideal spray coverage under specific angles, and operate for around 167 days completely autonomously based on power supply. Additionally, the manufacturing and assembly process required minimal setup, and the system showed low maintenance demands once built.</p>
+<p>Given this performance we would recommend development of our prototype to move forward with field testing as the next step. It will be important to test the attractant that will be used, along with ideal placement that will bring in the most insects at a time. Also, taking tourism into account is important so the aesthetics of the design would also need to be modified to camouflage it into the vineyard as much as possible.</p>
+<p>Overall, VineGuard offers a feasible low-toxicity, low-intervention solution for mitigating SLF damage in vineyards through a bio-inspired decoy system. This prototype has the potential to not only save vineyards millions in yields but also to provide an eco-friendly, passive, low maintenance solution compared to past pest control methods.</p>
+<h3 id="bom-for-final-prototype">BOM for Final Prototype</h3>
+<div class="table-scroll"><table>
+<thead><tr><th>Description</th><th>Vendor</th><th>McMaster Code</th><th>Quantity</th><th>Unit of measurement</th><th>Total Cost</th></tr></thead><tbody>
+<tr><td>Soft Masterkleer PVC Tubing for Air and Water</td><td>McMaster Carr</td><td>5233K113</td><td>1</td><td>25 feet</td><td>$11.50</td></tr>
+<tr><td>Push to Connect Fitting</td><td>McMaster Carr</td><td>3619N12</td><td>6</td><td>Pack of 1 Each</td><td>$15.66</td></tr>
+<tr><td>Kamoer NKP low flow peristaltic pump</td><td>Amazon</td><td></td><td>1</td><td>Pack of 1</td><td>$9.98</td></tr>
+<tr><td>M3x0.5 Black-Oxide Alloy Steel Socket Head Screw 14mm Long</td><td>McMaster Carr</td><td>91290A119</td><td>1</td><td>Pack of 1</td><td>$15.30</td></tr>
+<tr><td>12V Power Supply</td><td>Taylor Design Studio</td><td></td><td>1</td><td>Pack of 1</td><td>$6.99</td></tr>
+<tr><td>Metal Servo Arms Horn</td><td>Amazon</td><td></td><td>1</td><td>Pack of 6</td><td></td></tr>
+<tr><td>Arduino Uno REV3</td><td>Amazon</td><td></td><td>1</td><td>Pack of 1</td><td>$27.60</td></tr>
+<tr><td>L298N Motor Driver</td><td>Amazon</td><td></td><td>1</td><td>Pack of 2</td><td>$6.98</td></tr>
+<tr><td>LM2596 DC to DC Buck Converter</td><td>Amazon</td><td></td><td>1</td><td>Pack of 5</td><td>$7.99</td></tr>
+<tr><td>Wago 221-415 Lever-Nuts</td><td>Amazon</td><td></td><td>1</td><td>Pack of 10</td><td>$9.85</td></tr>
+<tr><td>Round Rocker Switches</td><td>Amazon</td><td></td><td>1</td><td>Pack of 5</td><td>$6.39</td></tr>
+<tr><td>Spray Bottle Long-Reach, 1 Gallon Capacity</td><td>McMaster Carr</td><td>9864T16</td><td>2</td><td>Pack of 1</td><td>$8.80</td></tr>
+<tr><td>Routing Clamp 304 Stainless Steel, 2 Mounting Points, 15/16&quot; ID</td><td>McMaster Carr</td><td>8874T43</td><td>2</td><td>Pack of 1</td><td>$7.42</td></tr>
+<tr><td>Semi-Clear HDPE Plastic Bottle 32 FL. oz./1000 ml Capacity, 1-1/2&quot; Mouth OD</td><td>McMaster Carr</td><td>3681T77</td><td>2</td><td>Pack of 1</td><td>$7.46</td></tr>
+<tr><td>2000 Series 5-Turn, Dual Mode Servo</td><td>Taylor Design Studio</td><td></td><td>1</td><td>Pack of 1</td><td></td></tr>
+<tr><td>Black-Oxide Alloy Steel Socket Head Screw M3x0.5 mm Thread Size, 40 mm Long</td><td>McMaster Carr</td><td></td><td>1</td><td>Pack of 25</td><td>$4.86</td></tr>
+<tr><td>Zinc-Plated Steel Hex Nut Medium-Strength, ISO Class 8, M3 x 0.5mm Thread Size</td><td>McMaster Carr</td><td>90591A250</td><td>1</td><td>Pack of 100</td><td>$3.06</td></tr>
+<tr><td><strong>Total Cost</strong></td><td></td><td></td><td></td><td></td><td><strong>$149.84</strong></td></tr>
+</tbody>
+</table></div>
+<h3 id="works-cited">Works Cited</h3>
+<ol>
+<li>Amdro, &quot;How to control and kill spotted lanternflies.&quot; Available: Amdro website.</li>
+<li>CNBC, &quot;Spotted lanternflies are feasting on U.S. grapevines and putting vineyards at risk,&quot; Oct. 13, 2022.</li>
+<li>Cornell Chronicle, &quot;Spotted lanternflies could cost NYS grape industry millions,&quot; Jan. 27, 2025.</li>
+<li>BioNumbers (BNID 108683), &quot;Viscosity of the sap (typically ~5&#215; water),&quot; Harvard Medical School.</li>
+<li>Penn State Extension, &quot;Spotted lanternflies and beekeeping,&quot; Oct. 5, 2025.</li>
+<div style="text-align: center; margin-top: 15px;">
+  <a href="assets/pdfs/Open%20Design%20Project%206_%20Exhibit%20and%20Client%20Report.pdf" target="_blank">View Final Client Report PDF</a>
+</div>
+  </article>
+  <a class="project-back project-back-bottom" href="academic.html">← Back to Academic Work</a>
+</main>
+<footer class="site-footer wrap"><a class="wordmark footer-mark" href="index.html#top"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a><span class="footer-note">INDEPENDENT ENGINEERING PORTFOLIO · 2026</span><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ A responsive, three-page portfolio built with plain HTML, CSS, and JavaScript. N
 - `academic.html` — Academic coursework and projects.
 - `engineering.html` — Engineering projects.
 
-Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Full academic write-ups and their referenced media are in `academic-projects/` and `assets/`.
+Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Each academic card opens a standalone HTML project page. Source Markdown is kept in `academic-projects/`, with its referenced media in `assets/`.
 
 ## Personalize
 
