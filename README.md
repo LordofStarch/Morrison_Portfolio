@@ -1,18 +1,21 @@
 ﻿# Mechanical Engineering Portfolio
 
-A standalone, responsive portfolio built with plain HTML, CSS, and JavaScript. It has no build step or external dependencies; Google Fonts are optional.
+A responsive, three-page portfolio built with plain HTML, CSS, and JavaScript. No build step or external dependencies are required; Google Fonts are optional.
+
+## Pages
+
+- `index.html` — About Neil, capabilities, and contact information.
+- `academic.html` — Academic coursework and projects.
+- `engineering.html` — Engineering projects.
+
+Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`.
 
 ## Personalize
 
-1. Update the name, project content, and contact link in `index.html`.
+1. Update the name, project content, and contact link in the relevant HTML page.
 2. Add project photos or renders and replace the schematic illustrations as desired.
-3. Update the page title and description in the `<head>` section.
+3. Update page titles and descriptions in each page's `<head>` section.
 
 ## Publish with GitHub Pages
 
-1. Sign in to the GitHub account you want to use and create a new repository.
-2. Copy these files to that repository's root and push them to its default branch.
-3. In repository **Settings → Pages**, choose **Deploy from a branch**, then select the default branch and `/ (root)`.
-4. GitHub Pages will show the published address in that settings panel.
-
-For a user-site repository named `username.github.io`, the site is served at the root domain. For a project repository, it is served under `https://username.github.io/repository-name/`.
+The site is hosted directly from this repository. In repository **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`. The About page is the homepage; the other pages are available at `/academic.html` and `/engineering.html`.

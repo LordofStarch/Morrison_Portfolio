@@ -32,3 +32,4 @@
 .ag-sensor{position:absolute;left:48%;top:23%;width:20px;height:20px;border:2px solid #687f6b;border-radius:50%;background:#dfe7e2}
 .ag-tool{position:absolute;right:16%;top:46%;height:35px;width:3px;background:#c39268;transform:rotate(28deg)}
 @media(max-width:650px){.engineering-grid{row-gap:31px}.engineering-visual{height:240px}.engineering-art{width:84%}}
+.site-nav a[aria-current="page"]{color:var(--ink);font-weight:700}
