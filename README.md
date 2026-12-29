@@ -1,4 +1,4 @@
-﻿# Mechanical Engineering Portfolio
+# Mechanical Engineering Portfolio
 
 A responsive, three-page portfolio built with plain HTML, CSS, and JavaScript. No build step or external dependencies are required; Google Fonts are optional.
 
@@ -8,7 +8,7 @@ A responsive, three-page portfolio built with plain HTML, CSS, and JavaScript. N
 - `academic.html` — Academic coursework and projects.
 - `engineering.html` — Engineering projects.
 
-Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`.
+Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Full academic write-ups and their referenced media are in `academic-projects/` and `assets/`.
 
 ## Personalize
 
