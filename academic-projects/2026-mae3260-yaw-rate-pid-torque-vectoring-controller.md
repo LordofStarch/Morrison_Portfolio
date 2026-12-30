@@ -2,15 +2,9 @@
 
 ## Final Report
 
-<iframe
-  src="../assets/pdfs/MAE3260_FinalGroupWork_report.pdf"
-  title="MAE 3260 final group-work report"
-  width="100%"
-  height="800"
-  style="border: 0;">
-</iframe>
+<iframe src="../assets/pdfs/MAE3260_FinalGroupWork_proposal.pdf" title="MAE 3260 final group-work report" width="100%" height="1000" loading="lazy" style="border: 0;"></iframe>
 
 <p>
   If the report does not display in your browser,
-  <a href="../assets/pdfs/MAE3260_FinalGroupWork_report.pdf">open or download the PDF</a>.
+  <a href="../assets/pdfs/MAE3260_FinalGroupWork_proposal.pdf">open or download the PDF</a>.
 </p>
