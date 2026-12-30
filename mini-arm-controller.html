@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Design, controls, and field testing of Neil Morrison's six-axis Mini Arm controller for Cornell Mars Rover.">
+  <title>Mini Arm Controller — Neil Morrison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261230">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html#top" aria-label="Neil Morrison home"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>＋</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="index.html" data-page="about">About</a><a href="academic.html" data-page="academic">Academic work</a><a href="engineering.html" data-page="engineering" aria-current="page">Engineering work</a><a class="nav-contact" href="index.html#contact">Let’s talk <span>↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="project-detail wrap section-pad mini-arm-detail">
+      <a class="project-back" href="engineering.html">← All engineering projects</a>
+      <div class="mini-arm-hero">
+        <div class="mini-arm-hero-copy">
+          <p class="eyebrow">E—01 / ROBOTICS · TELEOPERATION</p>
+          <h1>A controller that <em>moves like the arm.</em></h1>
+          <p class="hero-intro">A six-degree-of-freedom physical controller for operating the rover’s six-axis arm. Matching the controller’s form and motion to the rover arm gives operators a more direct way to understand and command the arm’s pose.</p>
+          <div class="mini-arm-facts"><span><b>6</b> DOF controller</span><span><b>3×</b> faster switch task</span><span><b>~$225</b> system BOM</span></div>
+        </div>
+        <figure class="mini-arm-hero-image"><img src="assets/mini-arm/design-render-1.jpg" alt="CAD rendering of the Mini Arm controller on its stand"><figcaption>Parametric CAD concept for the six-axis Mini Arm controller</figcaption></figure>
+      </div>
+
+      <article class="project-article">
+        <section id="challenge">
+          <p class="eyebrow">01 / THE CHALLENGE</p>
+          <h2>Six axes, one operator</h2>
+          <p>The rover’s arm has six axes, but the previous PlayStation-controller mapping used two joysticks and two bumpers to command them. That mapping made precise operation unintuitive. Operators also had to infer the arm’s pose from rover cameras rather than seeing a physical representation of the arm at the controls.</p>
+          <p>An earlier Mini Arm concept showed promise, but it was not used because of reliability and latency issues. The redesign set out to make the controller intuitive, robust enough for field use, representative of the full-size arm’s range of motion, and responsive over the rover link.</p>
+          <div class="mini-arm-callout"><span>DESIGN TARGET</span><strong>Keep end-to-end control latency below 500 ms.</strong><small>The 500 ms figure was the project requirement; later radio testing is reported separately below.</small></div>
+        </section>
+
+        <section id="mechanical-design">
+          <p class="eyebrow">02 / MECHANICAL DESIGN</p>
+          <h2>Mirror the arm. Make it serviceable.</h2>
+          <p>The joint and servo layout follows the full-size rover arm so the operator can move a physical analogue of the robot. Six Dynamixel XL430-W250-T servos provide position control and feedback over a daisy-chained connection. A low-cost turntable bearing supports base loads rather than asking the base servo to carry radial and axial loading on its own.</p>
+          <p>The Fusion 360 model is organized into joint subassemblies and parameterized around arm-link lengths, making geometry easier to revise if the rover arm changes. Rapid 3D-printed PLA prototypes supported mechanical iteration while the controls and integration work proceeded in parallel.</p>
+          <figure class="mini-arm-wide-figure"><img src="assets/mini-arm/prototype-1.jpg" alt="Physical Mini Arm prototype with printed housings and Dynamixel servos"><figcaption>Printed prototype showing the nested joints, servo housings, and routed wiring</figcaption></figure>
+          <h3>Iteration from hands-on testing</h3>
+          <p>Initial checks focused on whether motion felt smooth and intuitive, whether the structure felt rigid or spring-like, and whether parts could be replaced easily. Assembly exposed broken PLA parts, slight sag at joint four, short daisy-chain leads, and a base stand that limited rotation. These findings drove stronger geometry, lower screw placement at the affected housing, longer servo wiring, simplified assembly, and larger stand slots.</p>
+          <p>The design remained primarily 3D printed to keep cost and manufacturing time low and preserve fast iteration. Assembly simplification removed 20 screws from a design that originally used 102. The arm was moved toward the edge of the base for more horizontal reach; a taller stand, aluminum mounting plate, and TPU feet improved setup height and resistance to tipping or sliding.</p>
+          <div class="mini-arm-gallery">
+            <figure><img src="assets/mini-arm/assembly-1.jpg" alt="Close-up of a Mini Arm servo housing and assembled joint"><figcaption>Servo housing and joint packaging</figcaption></figure>
+            <figure><img src="assets/mini-arm/base-stand-1.jpg" alt="Mini Arm stand and mounting plate design"><figcaption>Stand and base revisions for reach and stability</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="controls">
+          <p class="eyebrow">03 / CONTROLS &amp; INTEGRATION</p>
+          <h2>From joint motion to rover command</h2>
+          <p>An OpenRB-150 microcontroller continuously reads joint angles from the Dynamixel servos and streams them to the operator computer as serial data. The operator-side Python process packages those values into bytes and sends them over Wi-Fi; a rover-side Python process unpacks the data and sends joint commands to the arm’s Moteus r4.11 motor controllers.</p>
+          <p>The arm motors use magnetic ring encoders for relative position measurement. A requested arm pose is translated into six joint-angle commands. The Mini Arm therefore provides a physical input device while the rover-side controls still perform the command mapping to the full-size arm.</p>
+          <div class="mini-arm-flow" aria-label="Control signal path"><span>6 Dynamixel joints</span><i>→</i><span>OpenRB-150<br><small>serial angle data</small></span><i>→</i><span>Operator PC<br><small>Python packet over Wi-Fi</small></span><i>→</i><span>Rover Jetson<br><small>decode and command</small></span><i>→</i><span>Moteus controllers<br><small>six arm joints</small></span></div>
+          <h3>Latency and safe behavior</h3>
+          <p>The operator-side loop runs at 30 Hz with a deliberate delay; the rover-side loop waits for incoming data and executes faster. Safety behavior includes locking the arm on loss of connection until reset or reconnection, limiting velocity and acceleration to reduce sudden movement after startup, and using a deadband to filter noise and operator jitter.</p>
+          <p>Over Wi-Fi, the semester report describes most latency issues as resolved. Testing across the engineering quad measured about 0.5 s, while competition testing with the rover operating over a 1.5 km radio link saw latency remain at roughly 1 s maximum. The sub-500 ms target was therefore not met at the reported long-range condition; radio performance remained a meaningful integration constraint.</p>
+        </section>
+
+        <section id="validation">
+          <p class="eyebrow">04 / TESTING &amp; OUTCOMES</p>
+          <h2>Measured against real operation</h2>
+          <p>Operator trials compared using the Mini Arm with using a conventional controller to flick switches. The reported operator completed the task three times faster with the Mini Arm. Operators also said that the controller made the arm’s pose easier to visualize, and requested haptic feedback as a future improvement.</p>
+          <figure class="mini-arm-wide-figure mini-arm-competition"><img src="assets/mini-arm/competition-1.jpg" alt="Rover arm switch task used in Mini Arm operator trials"><figcaption>Switch operation was used for the comparative operator-speed trials</figcaption></figure>
+          <div class="mini-arm-results"><div><strong>3×</strong><span>reported operator speed on switch-flicking trials</span></div><div><strong>~0.5 s</strong><span>latency measured across the engineering quad</span></div><div><strong>~1 s max</strong><span>reported latency over the 1.5 km competition radio link</span></div></div>
+          <p>The controller demonstrated the value of direct, arm-shaped input and improved operator pose awareness. The remaining tradeoff is responsiveness over a long radio link: the reported competition result was higher than the original latency target.</p>
+        </section>
+
+        <section id="cost-and-next-steps">
+          <p class="eyebrow">05 / COST &amp; NEXT ITERATIONS</p>
+          <h2>Low-cost platform, clear paths forward</h2>
+          <div class="table-scroll"><table><thead><tr><th>Part</th><th>Qty.</th><th>Vendor</th><th>Cost / unit</th></tr></thead><tbody><tr><td>Dynamixel XL430-W250-T</td><td>6</td><td>Robotis</td><td>$27.50</td></tr><tr><td>OpenRB-150</td><td>1</td><td>Robotis</td><td>$28.64</td></tr><tr><td>Unlubricated turntable</td><td>1</td><td>McMaster</td><td>$16.81</td></tr><tr><td>Screws</td><td>—</td><td>McMaster</td><td>~$15</td></tr></tbody></table></div>
+          <p class="mini-arm-total">Reported system total: <strong>~$225.45</strong>. The cost-efficient design also made spare servos practical for redundancy.</p>
+          <div class="mini-arm-next"><div><span>01</span><h3>Refine the structure</h3><p>Explore aluminum construction and add bearings at selected servos for a more finalized, rigid controller.</p></div><div><span>02</span><h3>Extend the controls</h3><p>Integrate end-effector buttons, selectable 1:1 and 10:1 precision scaling, and haptic feedback.</p></div><div><span>03</span><h3>Keep validating the link</h3><p>Continue testing responsiveness and reliability under radio conditions representative of rover operation.</p></div></div>
+          <blockquote>“A project is never done — there is always more to iterate on.”</blockquote>
+        </section>
+
+        <section id="rover-arm-sensing">
+          <p class="eyebrow">RELATED WORK / 2026–27 ROVER ARM SENSING &amp; VISION</p>
+          <h2>Absolute position and low-latency vision</h2>
+          <p>A separate rover-arm workstream addresses a limitation of motor-mounted relative encoders: joint position is lost when power is cut, making the arm difficult to zero. The proposed update adds off-axis MA600 magnetoresistance absolute encoders with custom diametric ring magnets, integrating through the Moteus AUX2 port. The magnet is attached to the output shaft, with the stationary encoder mounted about 0.5 mm away. Geometry is unique at each joint, and printed aligners support magnet/encoder positioning.</p>
+          <p>The same workstream evaluates an ELP wide-angle global-shutter camera (up to 240 FPS at 640 × 480, with USB throughput and queue configuration as constraints) for operator vision, plus a Raspberry Pi AI Camera for vision detection. The camera mount uses a plastic backer, a screw-on cover, and an adjustable printed bracket on the arm exoskeleton; the Pi case is intended to protect the board so crash loads do not pass through it.</p>
+          <p>Next steps in the FDR are to bench-test encoders on a CubeMars motor, print and fit-check the mounts, and design a camera-data path to the base station under 500 ms. The FDR lists a total cost of $483.50 for its encoder and camera bill of materials. This sensing/vision package is distinct from the Mini Arm controller BOM and results above.</p>
+          <div class="mini-arm-documents"><a href="assets/mini-arm/mini-arm-presentation.pdf" target="_blank" rel="noopener">Open Mini Arm presentation <span>↗</span></a><a href="assets/mini-arm/mini-arm-semester-report.pdf" target="_blank" rel="noopener">Open semester report <span>↗</span></a><a href="assets/mini-arm/rover-arm-fdr-2026-2027.pdf" target="_blank" rel="noopener">Open rover-arm FDR <span>↗</span></a></div>
+        </section>
+      </article>
+      <a class="project-back project-back-bottom" href="engineering.html">← Back to engineering projects</a>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="wordmark footer-mark" href="index.html#top"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a><span class="footer-note">INDEPENDENT ENGINEERING PORTFOLIO · 2026</span><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,14 +1,15 @@
 # Mechanical Engineering Portfolio
 
-A responsive, three-page portfolio built with plain HTML, CSS, and JavaScript. No build step or external dependencies are required; Google Fonts are optional.
+A responsive portfolio built with plain HTML, CSS, and JavaScript. No build step or external dependencies are required; Google Fonts are optional.
 
 ## Pages
 
 - `index.html` — About Neil, capabilities, and contact information.
 - `academic.html` — Academic coursework and projects.
 - `engineering.html` — Engineering projects.
+- `mini-arm-controller.html` — Mini Arm controller design, controls, testing, and related rover-arm sensing work.
 
-Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Each academic card opens a standalone HTML project page. Source Markdown is kept in `academic-projects/`, with its referenced media in `assets/`.
+Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Each academic card opens a standalone HTML project page. Source Markdown is kept in `academic-projects/`, with its referenced media in `assets/`. Mini Arm presentation images and source PDFs are in `assets/mini-arm/`.
 
 ## Personalize
 
