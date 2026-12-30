@@ -112,7 +112,7 @@ $$
 \end{aligned}
 $$
 
-The design must **maximize handle deflection**, with $\delta \ge 1\ \mathrm{in}$ at $M = 600\ \mathrm{in\mbox{-}lbf}$, while minimizing cost and weight and satisfying three structural failure constraints:
+The design must **maximize handle deflection**, with \(\delta \ge 1\ \mathrm{in}\) at $M = 600\ \mathrm{in\mbox{-}lbf}$, while minimizing cost and weight and satisfying three structural failure constraints:
 
 - **Static strength ($X_o \ge 2$):** $\sigma_{\max} \le \sigma_f/2$, where $\sigma_f$ is the yield strength $\sigma_y$ for ductile materials or the ultimate tensile strength $\sigma_u$ for brittle materials.
 - **Fully reversed fatigue at $10^5$ cycles:** $\sigma_{\max} \le \sigma_{\mathrm{fat}}/1.5$.
@@ -194,8 +194,8 @@ Rearranging for $\delta$ shows that maximizing deflection sensitivity for a give
     <tbody>
       <tr>
         <td style="padding: 12px; vertical-align: top; border: 1px solid rgba(127, 127, 127, 0.4);"><strong>Minimum material cost</strong></td>
-        <td style="padding: 12px; vertical-align: top; border: 1px solid rgba(127, 127, 127, 0.4);">$M_C = \dfrac{\sigma_{\mathrm{allow}}^2}{E\rho C_m}$</td>
-        <td style="padding: 12px; vertical-align: top; border: 1px solid rgba(127, 127, 127, 0.4);">Lowest raw material cost achieving $\delta \ge 1\ \mathrm{in}$ without failing</td>
+        <td style="padding: 12px; vertical-align: top; border: 1px solid rgba(127, 127, 127, 0.4);">\(M_C = \dfrac{\sigma_{\mathrm{allow}}^2}{E\rho C_m}\)</td>
+        <td style="padding: 12px; vertical-align: top; border: 1px solid rgba(127, 127, 127, 0.4);">Lowest raw material cost achieving \(\delta \ge 1\ \mathrm{in}\) without failing</td>
       </tr>
     </tbody>
   </table>
