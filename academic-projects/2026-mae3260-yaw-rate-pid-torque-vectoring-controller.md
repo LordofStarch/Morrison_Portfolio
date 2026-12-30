@@ -1,6 +1,6 @@
 # MAE 3260: Yaw Rate-Based PID Torque Vectoring Controller for Improving FSAE EV Performance
 
-**Final group-work report** · December 5, 2026  
+**Final group-work report** · December 5, 2026<br>
 **Authors:** Neil Morrison (nam248), Arabella Carlos (arc345), Yolanda Zhou (xz886), Brandon Chiang (bcc63), and Ashton Cho (ac2974)
 
 ## Introduction
