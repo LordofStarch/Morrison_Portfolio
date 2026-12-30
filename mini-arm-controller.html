@@ -49,8 +49,8 @@
           <p>Initial checks focused on whether motion felt smooth and intuitive, whether the structure felt rigid or spring-like, and whether parts could be replaced easily. Assembly exposed broken PLA parts, slight sag at joint four, short daisy-chain leads, and a base stand that limited rotation. These findings drove stronger geometry, lower screw placement at the affected housing, longer servo wiring, simplified assembly, and larger stand slots.</p>
           <p>The design remained primarily 3D printed to keep cost and manufacturing time low and preserve fast iteration. Assembly simplification removed 20 screws from a design that originally used 102. The arm was moved toward the edge of the base for more horizontal reach; a taller stand, aluminum mounting plate, and TPU feet improved setup height and resistance to tipping or sliding.</p>
           <div class="mini-arm-gallery">
-            <figure><img src="assets/mini-arm/assembly-1.jpg" alt="Close-up of a Mini Arm servo housing and assembled joint"><figcaption>Servo housing and joint packaging</figcaption></figure>
-            <figure><img src="assets/mini-arm/base-stand-1.jpg" alt="Mini Arm stand and mounting plate design"><figcaption>Stand and base revisions for reach and stability</figcaption></figure>
+            <figure><img src="assets/mini-arm/mini-arm-overview.jpg" alt="Labeled overview identifying the Mini Arm's elbow, arm linkage, servo housing, first and second rotate joints, wrist, shoulder, base, and base stand"><figcaption>Mini Arm assembly overview and component locations</figcaption></figure>
+            <figure><img src="assets/mini-arm/mini-arm-exploded-view.jpg" alt="Exploded CAD view of Mini Arm joints three and four, showing the servo housing, Dynamixel servo, servo connector, arm linkage, and first rotate bracket"><figcaption>Exploded view of joints three and four</figcaption></figure>
           </div>
         </section>
 
@@ -69,7 +69,6 @@
           <p class="eyebrow">04 / TESTING &amp; OUTCOMES</p>
           <h2>Measured against real operation</h2>
           <p>Operator trials compared using the Mini Arm with using a conventional controller to flick switches. The reported operator completed the task three times faster with the Mini Arm. Operators also said that the controller made the arm’s pose easier to visualize, and requested haptic feedback as a future improvement.</p>
-          <figure class="mini-arm-wide-figure mini-arm-competition"><img src="assets/mini-arm/competition-1.jpg" alt="Rover arm switch task used in Mini Arm operator trials"><figcaption>Switch operation was used for the comparative operator-speed trials</figcaption></figure>
           <div class="mini-arm-results"><div><strong>3×</strong><span>reported operator speed on switch-flicking trials</span></div><div><strong>~0.5 s</strong><span>latency measured across the engineering quad</span></div><div><strong>~1 s max</strong><span>reported latency over the 1.5 km competition radio link</span></div></div>
           <p>The controller demonstrated the value of direct, arm-shaped input and improved operator pose awareness. The remaining tradeoff is responsiveness over a long radio link: the reported competition result was higher than the original latency target.</p>
         </section>
