@@ -34,8 +34,8 @@
 @media(max-width:650px){.engineering-grid{row-gap:31px}.engineering-visual{height:240px}.engineering-art{width:84%}}
 .site-nav a[aria-current="page"]{color:var(--ink);font-weight:700}
 .academic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 22px}
-.academic-photo{background:#e5e8db}
-.academic-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.academic-photo{background:#e5e8db;display:flex;align-items:center;justify-content:center}
+.academic-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
 .academic-report-visual{background-color:#e8e6d9;background-image:linear-gradient(#77876c15 1px,transparent 1px),linear-gradient(90deg,#77876c15 1px,transparent 1px);background-size:22px 22px}
 .report-mark{display:grid;place-items:center;width:100px;height:100px;border:1px solid #87987b;border-radius:50%;color:#687a61;background:#e8e6d9;font:500 20px/1.1 var(--mono);text-align:center;transform:rotate(-10deg)}
 @media(max-width:650px){.academic-grid{grid-template-columns:1fr;gap:31px}}
