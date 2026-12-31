@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Mechanical design and system integration for Rootline Robotics' vision-guided electric weeding robot, the 2026 Farm Robotics Challenge Grand Prize winner.">
+  <title>UCANR Electric Weeding Robot — Neil Morrison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261231-weeding">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html#top" aria-label="Neil Morrison home"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>＋</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="index.html" data-page="about">About</a><a href="academic.html" data-page="academic">Academic work</a><a href="engineering.html" data-page="engineering" aria-current="page">Engineering work</a><a class="nav-contact" href="index.html#contact">Let’s talk <span>↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="project-detail wrap section-pad weeding-detail">
+      <a class="project-back" href="engineering.html">← All engineering projects</a>
+      <div class="weeding-hero">
+        <div class="weeding-hero-copy">
+          <p class="eyebrow">E—03 / AGRICULTURAL ROBOTICS · ELECTRIC WEED CONTROL</p>
+          <h1>Target weeds.<br><em>Protect the row.</em></h1>
+          <p class="hero-intro">Mechanical design and system integration for Rootline Robotics: a vision-guided electric weeding module developed for orchard and vineyard herbicide strips, built around a farm-ng Amiga mobile platform.</p>
+          <div class="weeding-award"><span>2026 FARM ROBOTICS CHALLENGE</span><strong>Grand Prize · Rootline Robotics · Cornell University</strong></div>
+          <div class="weeding-facts"><span><b>45</b> replaceable electrode flaps</span><span><b>PULSED-HV</b> treatment concept</span><span><b>2026</b> challenge Grand Prize</span></div>
+        </div>
+        <figure class="weeding-hero-image"><img src="assets/ucanr-weeding/competition-robot-render.png" alt="CAD rendering of the agricultural robot with Rootline Robotics' electric weeding implement mounted beneath the chassis"><figcaption>Competition robot assembly render · Rootline Robotics</figcaption></figure>
+      </div>
+
+      <article class="project-article weeding-article">
+        <section id="challenge">
+          <p class="eyebrow">01 / THE CHALLENGE</p>
+          <h2>Weed the strip without treating the whole orchard</h2>
+          <p>Weeds in the narrow strip beneath orchard and vineyard rows compete for water and nutrients, while working close to trunks makes routine mechanical or chemical control difficult. Grower conversations documented in the project research notes emphasized the labor burden of repeated in-row weed management and the need for an approach that can work around perennial crops.</p>
+          <p>Rootline Robotics developed a targeted electric-treatment concept: detect the crop boundary, position a compliant implement along the row, and deliver pulsed electrical energy through a contact array. The intent is selective, non-herbicide weed control—not a claim that every weed, soil type, or field condition has been validated.</p>
+          <p class="weeding-source-note">The challenge’s project summary describes vision-based trunk detection, a pressure-controlled arm, targeted electrodes, and imaging-informed treatment planning. <a href="https://static1.squarespace.com/static/66c7617866e26f407933b4d9/t/69e6709e10d60364831d6f05/1776709790264/FRC%2BProject%2BSummaries_2026.pdf#page=16" target="_blank" rel="noopener">Read the Farm Robotics Challenge project summary ↗</a></p>
+        </section>
+
+        <section id="architecture">
+          <p class="eyebrow">02 / SYSTEM ARCHITECTURE</p>
+          <h2>A mobile base, a compliant arm, and an energized tool</h2>
+          <p>The architecture combines the farm-ng Amiga unmanned ground vehicle with a custom support structure and a laterally positioned weeding head. The head is carried on a two-part mechanism intended to extend into the herbicide strip and yield around tree trunks. The implement combines a rotating treatment element with a comb-style contact edge, so it can address weeds across a working width while following uneven row geometry.</p>
+          <div class="weeding-system-grid">
+            <div><span>01</span><h3>Mobile platform</h3><p>Farm-ng Amiga base carries the implement through orchard rows.</p></div>
+            <div><span>02</span><h3>Crop clearance</h3><p>Compliant, passively deflecting support lets the head move around trunks.</p></div>
+            <div><span>03</span><h3>Weed contact</h3><p>Replaceable electrode flaps and a comb contact the treatment zone.</p></div>
+            <div><span>04</span><h3>Electrical delivery</h3><p>An isolated high-voltage module generates controlled pulses for the electrode circuit.</p></div>
+          </div>
+          <figure class="weeding-wide-figure"><img src="assets/ucanr-weeding/competition-robot-front.png" alt="Front view CAD render showing the weeding module mounted low between the robot's wheels"><figcaption>Front view: the implement is positioned under the platform and spans the crop-row working zone.</figcaption></figure>
+          <div class="weeding-gallery">
+            <figure><img src="assets/ucanr-weeding/weeding-module-closeup.png" alt="Close CAD view of the weeding head, electrode flap assemblies, support arms, and guard structure"><figcaption>Weeding head and structural support</figcaption></figure>
+            <figure><img src="assets/ucanr-weeding/design/module-layout-top.png" alt="Top CAD view of the weeding module's electrode layout and mounting frame"><figcaption>Top view of the implement layout</figcaption></figure>
+            <figure><img src="assets/ucanr-weeding/design/module-assembly-angle.png" alt="Angled CAD view showing the rotating contact elements and comb beneath the implement"><figcaption>Contact elements and comb arrangement</figcaption></figure>
+            <figure><img src="assets/ucanr-weeding/design/module-assembly-under.png" alt="Underside CAD view of the comb and repeated electrode flap assemblies"><figcaption>Underside view of the treatment interface</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="mechanical-design">
+          <p class="eyebrow">03 / MECHANICAL DESIGN</p>
+          <h2>Design the implement around contact, clearance, and service</h2>
+          <p>The mechanical challenge was to place a broad contact tool near the ground while allowing it to survive repeated contact with orchard conditions. The assembly uses a support frame and compliant arm geometry to carry the head beside the robot. Openings in the formed frame reduce material while preserving a stiff mounting structure; the separate head elements create a replaceable interface with the soil and weeds.</p>
+          <ul>
+            <li><strong>Passive deflection:</strong> the arm concept combines extension with a pivoting response around tree trunks, reducing the need to stop at each tree.</li>
+            <li><strong>Replaceable wear parts:</strong> the design notes identify 45 individually replaceable electrode flaps, allowing maintenance without replacing the complete head.</li>
+            <li><strong>Crop-specific setup:</strong> flap geometry and spacing can be tuned for prevalent weed types; comb shape may be adapted for orchard-strip terrain.</li>
+            <li><strong>Future materials:</strong> stainless steel or titanium were noted for evaluation as more durable flap materials than copper.</li>
+          </ul>
+          <figure class="weeding-wide-figure"><img src="assets/ucanr-weeding/design/full-robot-concept.png" alt="CAD concept of the complete agricultural robot with the electric weeding implement extended below its frame"><figcaption>Full-system concept showing the implement integrated with the mobile platform</figcaption></figure>
+        </section>
+
+        <section id="electrical-system">
+          <p class="eyebrow">04 / ELECTRICAL SYSTEM</p>
+          <h2>Separate the motion power from the pulse circuit</h2>
+          <p><strong>Electrical system lead: Michael Neiss.</strong> Electrical components and the electrical subsystem architecture are credited to Michael, who led electrical engineering for the system.</p>
+          <p>The architecture notes separate the robot’s power from the farm-ng platform bus and divide it into protected branches for motion, low-voltage control and sensing, and the electric weeding module. The high-voltage branch is isolated from control electronics to help contain switching noise and provide a dedicated shutdown path. The v4 schematic records a 24 V input rail feeding a high-voltage stage, an isolated gate driver, and a pulse switch with the treatment and return electrodes.</p>
+          <div class="weeding-safety"><span>DESIGN INTENT</span><strong>Keep the treatment-energy path isolated, interlocked, and independently shut down.</strong><small>The shared schematic is a design iteration, not a certification or a complete record of field safety validation.</small></div>
+          <figure class="weeding-schematic"><img src="assets/ucanr-weeding/hv-module-schematic.png" alt="High-voltage module circuit schematic showing a 24-volt input stage, isolated gate driver, pulse switch, and electrode-return path"><figcaption>High-voltage module schematic, version 4 · April 15, 2026 · Electrical lead: Michael Neiss</figcaption></figure>
+          <p>The accompanying electrical-system document is an early architecture note: it outlines a main disconnect, fuse protection, power distribution, low-voltage conversion, sensing, and safety interlocks while marking several component choices as open design questions. This page therefore presents the documented architecture without implying that every proposed subsystem had reached a final, production-ready configuration.</p>
+        </section>
+
+        <section id="perception-control">
+          <p class="eyebrow">05 / PERCEPTION &amp; CONTROL</p>
+          <h2>Use crop position to inform where the tool can work</h2>
+          <p>The competition project summary describes vision-guided trunk detection to define a safe treatment zone, with a pressure-controlled arm adjusting the implement around trunks. It also describes real-time imagery and predictive weed-emergence modeling as inputs for focusing treatment on denser weed patches. These are the project’s system-level direction; the provided design and test documents do not establish a quantified detection-accuracy or autonomy benchmark.</p>
+          <div class="weeding-flow" aria-label="System concept flow"><span>Mobile base<small>traverse orchard row</small></span><i>→</i><span>Vision &amp; crop boundary<small>locate trunks / treatment zone</small></span><i>→</i><span>Compliant arm<small>position and deflect</small></span><i>→</i><span>Electric tool<small>deliver treatment pulses</small></span></div>
+        </section>
+
+        <section id="validation">
+          <p class="eyebrow">06 / FIELD VALIDATION PLAN</p>
+          <h2>Compare treated strips with untreated controls</h2>
+          <p>The Crist Orchards protocol dated April 25, 2026, defines a small controlled observation: three untreated control sections and three treatment sections, each about five feet long. The robot makes one pass through treatment sections. The proposed follow-up at seven days records weed mortality and visible damage, with later photo review and statistical analysis proposed.</p>
+          <div class="weeding-results-grid"><div><strong>3 × 5 ft</strong><span>untreated control sections</span></div><div><strong>3 × 5 ft</strong><span>single-pass treatment sections</span></div><div><strong>7 days</strong><span>planned follow-up interval</span></div></div>
+          <p>This is the documented test plan; the source material provided here does not include a completed data table or statistical results. No mortality percentage or efficacy conclusion is implied.</p>
+        </section>
+
+        <section id="iteration">
+          <p class="eyebrow">07 / ITERATION &amp; NEXT STEPS</p>
+          <h2>Keep the core tool adaptable</h2>
+          <p>The modularity notes focus on serviceability and tailoring the implement to a particular orchard. Individual flaps can be swapped; electrode geometry and spacing can be adjusted; the comb can be modified for less-smooth herbicide strips; and an added comb electrode concept was noted for smaller weeds.</p>
+          <div class="weeding-next"><div><span>01</span><h3>Validate contact</h3><p>Measure weed response across species, growth stages, moisture conditions, and repeat passes.</p></div><div><span>02</span><h3>Refine terrain compliance</h3><p>Adapt the comb and arm response for rougher strips while maintaining crop clearance.</p></div><div><span>03</span><h3>Harden the electrical package</h3><p>Resolve open architecture questions and validate isolation, shutdown, and field robustness.</p></div></div>
+        </section>
+
+        <section id="timeline">
+          <p class="eyebrow">08 / PROJECT TIMELINE</p>
+          <h2>From concept review to orchard testing</h2>
+          <div class="weeding-timeline">
+            <div><time>MAR 05–19, 2026</time><p>Kickoff, requirements and research review, system architecture, CAD direction, electrical requirements, and parts planning.</p></div>
+            <div><time>MAR 26–APR 12</time><p>Prototype preparation and assembly, mobility integration, electrical-module work, and field-test planning.</p></div>
+            <div><time>APR 17–26</time><p>Prototype iteration and orchard/grower-partner testing windows documented in the project schedule.</p></div>
+            <div><time>APR 30–MAY 02</time><p>Final video, written report, and integration of available test observations and grower feedback.</p></div>
+          </div>
+          <p class="weeding-source-note">The timeline is transcribed from the team planning document and records scheduled project phases; individual performance claims are not inferred from calendar entries.</p>
+        </section>
+
+        <section id="recognition">
+          <p class="eyebrow">09 / RECOGNITION &amp; TEAM</p>
+          <h2>Rootline Robotics · Cornell University</h2>
+          <p>Rootline Robotics won the Grand Prize at the 2026 Farm Robotics Challenge for “Vision-Guided Electric Weed Control for Orchards.” The official results list the award on May 21, 2026. Rootline’s announcement reports a $50,000 grand prize from RESERVOIR. <a href="https://okra-guava-2cfy.squarespace.com/2026results" target="_blank" rel="noopener">Official 2026 results ↗</a> · <a href="https://rootlinerobotics.com/news" target="_blank" rel="noopener">Rootline Robotics award announcement ↗</a></p>
+          <div class="weeding-credits"><div><span>MECHANICAL ENGINEERING</span><strong>Neil Morrison</strong><small>Lead mechanical engineer for the system</small></div><div><span>ELECTRICAL ENGINEERING</span><strong>Michael Neiss</strong><small>Lead electrical engineer for the system</small></div></div>
+        </section>
+
+        <section id="project-records">
+          <p class="eyebrow">10 / PROJECT RECORDS</p>
+          <h2>Background documents</h2>
+          <p>These source documents provide the design context and planning record behind this project summary.</p>
+          <div class="weeding-documents">
+            <a href="assets/ucanr-weeding/documents/System%20Architecture.docx.pdf" target="_blank" rel="noopener">System architecture <span>↗</span></a>
+            <a href="assets/ucanr-weeding/documents/Electrical%20System.docx.pdf" target="_blank" rel="noopener">Electrical system notes <span>↗</span></a>
+            <a href="assets/ucanr-weeding/documents/Rootline%20Robotics%20Timeline.docx.pdf" target="_blank" rel="noopener">Rootline Robotics timeline <span>↗</span></a>
+            <a href="assets/ucanr-weeding/documents/Problem%20Statement%20Research%20Notes.docx.pdf" target="_blank" rel="noopener">Problem statement research <span>↗</span></a>
+            <a href="assets/ucanr-weeding/documents/Testing%20Plan%20for%20Crist%20Orchards%2004_25.docx.pdf" target="_blank" rel="noopener">Crist Orchards testing plan <span>↗</span></a>
+            <a href="assets/ucanr-weeding/documents/Modularity%2C%20Customization%20Possibilities%20%26%20Future%20Improvements.docx.pdf" target="_blank" rel="noopener">Modularity &amp; future improvements <span>↗</span></a>
+          </div>
+          <p class="weeding-source-note">Public references: <a href="https://okra-guava-2cfy.squarespace.com/2026results" target="_blank" rel="noopener">2026 Farm Robotics Challenge results</a> · <a href="https://static1.squarespace.com/static/66c7617866e26f407933b4d9/t/69e6709e10d60364831d6f05/1776709790264/FRC%2BProject%2BSummaries_2026.pdf#page=16" target="_blank" rel="noopener">official project summary</a>.</p>
+        </section>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="wordmark footer-mark" href="index.html#top"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a><span class="footer-note">INDEPENDENT ENGINEERING PORTFOLIO · 2026</span><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
