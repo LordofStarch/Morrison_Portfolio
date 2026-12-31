@@ -77,6 +77,49 @@
 .mini-arm-documents a:hover{border-color:var(--green-dark)}
 @media(max-width:760px){.mini-arm-hero{grid-template-columns:1fr;gap:25px}.mini-arm-hero-image img{max-height:470px}.mini-arm-flow{flex-wrap:wrap;justify-content:center}.mini-arm-flow>span{flex:1 1 25%;min-width:95px}.mini-arm-flow>i{flex:0 0 auto}.mini-arm-next{grid-template-columns:1fr}.mini-arm-documents{grid-template-columns:1fr}}
 @media(max-width:520px){.mini-arm-detail{padding-top:50px}.mini-arm-hero{margin-bottom:48px}.mini-arm-gallery{grid-template-columns:1fr}.mini-arm-gallery img{height:220px}.mini-arm-results{grid-template-columns:1fr}.mini-arm-results>div{display:flex;align-items:center;gap:15px}.mini-arm-results strong{min-width:90px;margin:0}.mini-arm-flow{gap:7px;padding:14px 8px}.mini-arm-flow>span{flex-basis:40%}.mini-arm-flow>i{font-size:12px}}
+.phenotyping-visual{background:#dfe7e2}
+.phenotyping-detail{max-width:1080px}
+.phenotyping-hero{display:grid;grid-template-columns:1fr .9fr;gap:48px;align-items:center;margin:0 0 66px}
+.phenotyping-hero-copy .eyebrow{margin-bottom:20px}
+.phenotyping-hero h1{font-size:clamp(42px,5.7vw,68px);margin-bottom:20px}
+.phenotyping-hero-image,.phenotyping-wide-figure,.phenotyping-sensor-figure{margin:0}
+.phenotyping-hero-image img{display:block;width:100%;max-height:540px;object-fit:cover;border:1px solid var(--line);background:#e4e8dc}
+.phenotyping-hero-image figcaption,.phenotyping-wide-figure figcaption,.phenotyping-sensor-figure figcaption,.phenotyping-caption{margin-top:9px;color:var(--muted);font:400 8px/1.6 var(--mono);letter-spacing:.03em}
+.phenotyping-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.phenotyping-facts span{padding:10px 12px;border:1px solid var(--line);color:var(--muted);font:400 8px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.phenotyping-facts b{color:var(--ink);font-size:11px;margin-right:4px}
+.phenotyping-detail .project-article section{scroll-margin-top:100px}
+.phenotyping-detail .project-article .eyebrow{margin:0 0 15px;color:var(--green-dark)}
+.phenotyping-detail .project-article h2{margin-top:0}
+.phenotyping-wide-figure{margin:27px 0 30px}
+.phenotyping-wide-figure img{display:block;width:100%;max-height:570px;object-fit:cover;object-position:center 53%;background:#e7e8e1}
+.phenotyping-gallery{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:26px 0 32px}
+.phenotyping-gallery figure{min-width:0;margin:0}
+.phenotyping-gallery img{display:block;width:100%;height:260px;object-fit:contain;background:#e2e3e4}
+.phenotyping-gallery figcaption{margin-top:9px;color:var(--muted);font:400 8px/1.6 var(--mono);letter-spacing:.03em}
+.phenotyping-sensor-gallery img{height:300px}
+.phenotyping-gui img{object-fit:contain}
+.phenotyping-sensor-figure{margin:26px auto 30px;max-width:620px}
+.phenotyping-sensor-figure img{display:block;width:100%;max-height:620px;object-fit:contain;background:#e8e7e2}
+.phenotyping-callout{display:grid;gap:8px;margin:25px 0;padding:20px 23px;background:#e5e9df;border-left:2px solid var(--green-dark)}
+.phenotyping-callout span{color:var(--green-dark);font:500 8px var(--mono);letter-spacing:.1em}
+.phenotyping-callout strong{font:500 18px/1.45 var(--display);letter-spacing:-.03em}
+.phenotyping-flow{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:26px 0;padding:19px 14px;border:1px solid var(--line);background:#e9ece3;text-align:center}
+.phenotyping-flow>span{flex:1;font:500 9px/1.5 var(--mono)}
+.phenotyping-flow small{display:block;margin-top:5px;color:var(--muted);font:400 8px/1.5 var(--sans)}
+.phenotyping-flow>i{color:var(--green-dark);font:normal 15px var(--mono)}
+.phenotyping-video{margin:32px 0 20px}
+.phenotyping-video .eyebrow{margin-bottom:12px!important}
+.phenotyping-video video{display:block;width:100%;max-height:600px;aspect-ratio:16/9;background:#202720;object-fit:contain}
+.phenotyping-caption{margin-bottom:0}
+.phenotyping-video-link{margin:10px 0 0!important;font:400 9px var(--mono)!important}
+.phenotyping-documents{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.phenotyping-documents a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);background:#e9ece3;color:var(--ink);font-size:10px;text-decoration:none!important}
+.phenotyping-documents a:hover{border-color:var(--green-dark)}
+.phenotyping-acknowledgement{padding:14px 16px;background:#e5e9df;color:#384137;font-size:11px!important}
+.phenotyping-reference{color:var(--muted);font-size:11px!important}
+@media(max-width:760px){.phenotyping-hero{grid-template-columns:1fr;gap:25px}.phenotyping-hero-image img{max-height:470px}.phenotyping-flow{flex-wrap:wrap;justify-content:center}.phenotyping-flow>span{flex:1 1 25%;min-width:115px}.phenotyping-flow>i{flex:0 0 auto}}
+@media(max-width:520px){.phenotyping-detail{padding-top:50px}.phenotyping-hero{margin-bottom:48px}.phenotyping-flow{gap:7px;padding:14px 8px}.phenotyping-flow>span{flex-basis:40%}.phenotyping-flow>i{font-size:12px}.phenotyping-documents,.phenotyping-gallery{grid-template-columns:1fr}.phenotyping-gallery img,.phenotyping-sensor-gallery img{height:230px}}
 .academic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 22px}
 .academic-photo{background:#e5e8db}
 .academic-photo img{display:block;width:100%;height:100%;object-fit:cover}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="An automated three-axis plant phenotyping platform designed by Neil Morrison for seedling screening and environmental sensing.">
+  <title>Automated Phenotyping Platform — Neil Morrison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261231">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html#top" aria-label="Neil Morrison home"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>＋</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="index.html" data-page="about">About</a><a href="academic.html" data-page="academic">Academic work</a><a href="engineering.html" data-page="engineering" aria-current="page">Engineering work</a><a class="nav-contact" href="index.html#contact">Let’s talk <span>↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="project-detail wrap section-pad phenotyping-detail">
+      <a class="project-back" href="engineering.html">← All engineering projects</a>
+      <div class="phenotyping-hero">
+        <div class="phenotyping-hero-copy">
+          <p class="eyebrow">E—02 / AGRICULTURAL ROBOTICS · SENSING</p>
+          <h1>Automated plant screening, <em>from the first sprout.</em></h1>
+          <p class="hero-intro">A modular, three-axis phenotyping platform designed to index cells in a bulk growth tray and collect environmental and physiological measurements from freshly germinated plants.</p>
+          <div class="phenotyping-facts"><span><b>3 DOF</b> cell indexing</span><span><b>±0.1 mm</b> reported ArUco precision</span><span><b>5+</b> sensing categories</span></div>
+        </div>
+        <figure class="phenotyping-hero-image"><img src="assets/phenotyping/platform-prototype.jpg" alt="Automated phenotyping platform prototype with extrusion gantry, lead screws, and sensor carriage"><figcaption>Platform prototype in the lab</figcaption></figure>
+      </div>
+
+      <article class="project-article">
+        <section id="research-need">
+          <p class="eyebrow">01 / RESEARCH NEED</p>
+          <h2>Make early plant measurements practical</h2>
+          <p>Plant physiologists, pathologists, and breeders use phenotyping to track chemical markers and understand plant growth. Freshly germinated seedlings and soil–seed systems need repeated measurements as they evolve, but existing commercial systems are expensive and often target more developed plants. That leaves a gap in accessible data collection right after germination.</p>
+          <p>The project goal is an accessible, lower-cost automated platform for plant pathologists: index cells across a bulk growth tray, form an airtight seal around a selected cell for measurement, and give researchers a straightforward way to operate the system.</p>
+        </section>
+
+        <section id="platform-design">
+          <p class="eyebrow">02 / PLATFORM DESIGN</p>
+          <h2>Three axes, precise motion, modular mounting</h2>
+          <p>The motion system uses stepper motors and high-precision lead screws to position the sensor over tray cells. A camera supports vision detection, and the ROS 2 software pipeline works with an Arduino acting as the CNC computer. An extrusion gantry provides a modular structure that can be mounted to different surfaces and adapted to different research setups.</p>
+          <p>Earlier prototypes drew on 3D-printer construction, with travel sized to the available tray and a conveyor-belt concept considered to increase tray throughput. The finalized direction packages the gantry, positioning system, vision, and interchangeable sensor tool as one automated platform.</p>
+          <figure class="phenotyping-wide-figure"><img src="assets/phenotyping/platform-prototype.jpg" alt="Bench prototype of the three-axis phenotyping platform, including its gantry, rails, motors, wiring, and sensor carriage"><figcaption>Three-axis gantry prototype and cell-indexing mechanism</figcaption></figure>
+          <div class="phenotyping-gallery">
+            <figure><img src="assets/phenotyping/cad-render-1.jpg" alt="Rendered CAD overview of the complete phenotyping gantry and sensor carriage"><figcaption>Full platform CAD render</figcaption></figure>
+            <figure><img src="assets/phenotyping/indexing-render-1.jpg" alt="Rendered platform positioning the sensor tool over a multiwell tray"><figcaption>Sensor tool indexing a tray cell</figcaption></figure>
+          </div>
+        </section>
+
+        <section id="sensor-tool">
+          <p class="eyebrow">03 / SENSOR TOOL</p>
+          <h2>A sealed measurement at each cell</h2>
+          <p>The sensor attachment is made with transparent plastic so light can reach the plant while the tool forms an airtight seal around a cell. Its onboard ESP32 streams live readings to the user interface. The array is intended to measure light, humidity, temperature, CO₂, and other trace-gas concentrations, combining environmental and physiological data collection at the selected seedling.</p>
+          <figure class="phenotyping-sensor-figure"><img src="assets/phenotyping/sensor-array.jpg" alt="Transparent sensor-tool attachment with electronics, wiring, and a sealed sampling interface"><figcaption>Sensor tool prototype with transparent enclosure and embedded electronics</figcaption></figure>
+          <div class="phenotyping-gallery phenotyping-sensor-gallery">
+            <figure><img src="assets/phenotyping/cad-render-2.jpg" alt="CAD render of the transparent sensor tool and internal electronic assembly"><figcaption>Sensor tool assembly render</figcaption></figure>
+            <figure><img src="assets/phenotyping/assembled-2.jpg" alt="Close view of the assembled transparent sensor tool and attached electronics"><figcaption>Assembled sensor-tool hardware</figcaption></figure>
+          </div>
+          <div class="phenotyping-callout"><span>DESIGN INTENT</span><strong>Keep an airtight interface around a cell without blocking light from the seedling.</strong></div>
+        </section>
+
+        <section id="workflow">
+          <p class="eyebrow">04 / CONTROL &amp; WORKFLOW</p>
+          <h2>From tray setup to live data</h2>
+          <p>Researchers use the operator interface to start a zeroing sequence, search a tray, and select a cell. The computer sends motion commands through the Arduino CNC controller, while the ESP32 sensor controller streams measurement data back to the interface. The separation between motion and sensor electronics lets each subsystem handle its job while keeping the workflow user-facing and direct.</p>
+          <div class="phenotyping-flow" aria-label="Phenotyping platform workflow"><span>Operator interface<small>zero · search tray · select cell</small></span><i>→</i><span>Arduino CNC computer<small>ROS 2 pipeline · G-code commands</small></span><i>→</i><span>3-axis platform<small>camera-guided cell indexing</small></span><i>→</i><span>ESP32 sensor controller<small>live environmental data stream</small></span></div>
+          <figure class="phenotyping-wide-figure phenotyping-gui"><img src="assets/phenotyping/operator-gui-1.jpg" alt="Phytoscreen platform dashboard with live camera feed, platform controls, and seed-tray cell selection map"><figcaption>Operator dashboard concept for camera view, homing, alignment, and tray-cell selection</figcaption></figure>
+        </section>
+
+        <section id="validation">
+          <p class="eyebrow">05 / PRECISION &amp; OUTCOMES</p>
+          <h2>Vision-assisted positioning</h2>
+          <p>The presentation compares three detection approaches for system positioning. ArUco tag detection produced the tightest reported precision, at ±0.1 mm (100 μm); YOLO detection combined with Euler deconvolution reported ±1.00 mm, compared with ±1.50 mm for YOLO image detection alone.</p>
+          <div class="table-scroll"><table><thead><tr><th>Detection method</th><th>Reported precision</th></tr></thead><tbody><tr><td>YOLO image detection</td><td>±1.50 mm</td></tr><tr><td>YOLO + Euler deconvolution</td><td>±1.00 mm</td></tr><tr><td>ArUco tag detection</td><td>±0.1 mm</td></tr></tbody></table></div>
+          <p>The platform is intended to let researchers load a tray and select cells for data collection, with screenings described in the presentation as work that could shift from weeks to hours. The modular tool mount also leaves room to attach other devices beyond the current sensor array. Next steps identified in the poster are to gather researcher feedback and refine the design to lower cost.</p>
+          <div class="phenotyping-video">
+            <p class="eyebrow">PROTOTYPE IN MOTION</p>
+            <video controls playsinline preload="metadata" poster="assets/phenotyping/platform-prototype.jpg">
+              <source src="assets/phenotyping/platform-demo.mp4" type="video/mp4">
+              Your browser does not support the embedded video. <a href="assets/phenotyping/platform-demo.mp4">Open the platform demo video</a>.
+            </video>
+            <p class="phenotyping-caption">Prototype demonstration video</p>
+            <p class="phenotyping-video-link"><a href="assets/phenotyping/platform-demo.mp4" download>Download the prototype video (MP4) ↗</a></p>
+          </div>
+        </section>
+
+        <section id="cost">
+          <p class="eyebrow">06 / COST &amp; PROJECT CONTEXT</p>
+          <h2>Built from accessible components</h2>
+          <p>The presentation describes a system assembled from commercially available industrial components, custom sheet-metal brackets, electrical components, and sensors. Its cost breakdown is:</p>
+          <div class="table-scroll"><table><thead><tr><th>Category</th><th>Reported cost</th></tr></thead><tbody><tr><td>Industrial components</td><td>$3,463.19</td></tr><tr><td>Custom sheet-metal brackets</td><td>$392.43</td></tr><tr><td>Electrical components and sensors</td><td>$371.30</td></tr><tr><th>Presentation total</th><th>$4,226.92</th></tr></tbody></table></div>
+          <p><strong>Cost-note:</strong> The companion poster lists a total cost of $4,267.88, while the presentation lists $4,226.92 and provides the category breakdown above. Both source figures are preserved here because the materials differ.</p>
+          <p>The project was presented by Neil Morrison with Dr. Haydee Laza and Dr. Manoj Karkee at the Center for Advancing Sustainable and Distributed Fertilizer Production (CASFER), an NSF Engineering Research Center at Texas Tech University.</p>
+          <div class="phenotyping-documents"><a href="assets/phenotyping/phenotyping-presentation.pdf" target="_blank" rel="noopener">Open project presentation <span>↗</span></a><a href="assets/phenotyping/phenotyping-poster.pdf" target="_blank" rel="noopener">Open research poster <span>↗</span></a></div>
+          <p class="phenotyping-acknowledgement">This material is based upon work supported by the National Science Foundation under Grant No. 2133576.</p>
+          <p class="phenotyping-reference"><strong>Reference:</strong> Youssef Rouphael et al., “High-Throughput Plant Phenotyping for Developing Novel Biostimulants: From Lab to Field or From Field to Lab?”, August 2018.</p>
+        </section>
+      </article>
+      <a class="project-back project-back-bottom" href="engineering.html">← Back to engineering projects</a>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="wordmark footer-mark" href="index.html#top"><span class="mark">NM</span><span>Neil Morrison<small>Mechanical Engineering</small></span></a><span class="footer-note">INDEPENDENT ENGINEERING PORTFOLIO · 2026</span><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

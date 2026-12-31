@@ -8,8 +8,9 @@ A responsive portfolio built with plain HTML, CSS, and JavaScript. No build step
 - `academic.html` — Academic coursework and projects.
 - `engineering.html` — Engineering projects.
 - `mini-arm-controller.html` — Mini Arm controller design, controls, testing, and related rover-arm sensing work.
+- `automated-phenotyping-platform.html` — Automated plant phenotyping platform design, sensing, and precision testing.
 
-Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Each academic card opens a standalone HTML project page. Source Markdown is kept in `academic-projects/`, with its referenced media in `assets/`. Mini Arm presentation images and source PDFs are in `assets/mini-arm/`.
+Shared styles are in `styles.css`, and the responsive navigation behavior is in `script.js`. Each academic card opens a standalone HTML project page. Source Markdown is kept in `academic-projects/`, with its referenced media in `assets/`. Mini Arm and phenotyping project media and source PDFs are stored in their respective `assets/` subdirectories.
 
 ## Personalize
 
